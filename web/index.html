@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Match Attention Lab</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page brand">
+      <div>
+        <p class="eyebrow">PRODUCT MATCHING</p>
+        <h1>Prompt Attention Lab</h1>
+      </div>
+    </div>
+  </header>
+  <main class="page">
+    <form class="card inputs" id="compare-form">
+      <div class="section-head">
+        <h2>Compare prompts</h2>
+        <div class="form-selects">
+          <label class="preset">Format <select id="format"><option value="matching">Product-to-product</option><option value="ranking">Text search ranking</option><option value="pair">One or two candidates</option></select></label>
+          <label class="preset">Case <select id="example" aria-label="Case"></select></label>
+          <button id="import-cases" class="secondary import-button" type="button" disabled>Import cases</button>
+          <input id="case-file" type="file" accept=".csv,.jsonl" aria-label="CSV or JSONL case file" hidden>
+        </div>
+      </div>
+      <p class="import-status" id="import-status" role="status" hidden></p>
+      <label><span id="query-label">Reference product</span><textarea id="query" rows="1" required maxlength="4000"></textarea></label>
+      <div id="pair-input" hidden>
+        <div class="columns edits">
+          <label><span id="title-label">Candidate A</span> <textarea id="title" rows="2" maxlength="4000"></textarea></label>
+          <label><span>Candidate B <span class="optional">(optional)</span></span><textarea id="alternative" rows="2" maxlength="4000" placeholder="Leave empty to inspect exact matching against one title"></textarea></label>
+        </div>
+        <button id="swap" class="secondary" type="button" disabled>Swap candidates</button>
+      </div>
+      <div class="edits" id="list-input">
+        <label>Candidate list <textarea id="candidate-list" rows="5" maxlength="100000" spellcheck="false" aria-describedby="candidate-count" placeholder="One candidate per line, for example Laptop | RAM=32GB | Display=2560x1440"></textarea></label>
+        <div class="list-tools">
+          <span id="candidate-count" class="hint">One candidate per line · 3–100 candidates</span>
+          <button id="shuffle" class="secondary" type="button" disabled>Shuffle and run</button>
+        </div>
+      </div>
+      <div class="columns edits">
+        <label>Before <textarea id="before" rows="2" maxlength="4000" placeholder="Optional instructions"></textarea></label>
+        <label>After <textarea id="after" rows="2" maxlength="4000"></textarea></label>
+      </div>
+      <div class="actions">
+        <button id="submit" class="primary" type="submit">Run comparison <span aria-hidden="true">→</span></button>
+        <span id="status" role="status">Loads the model on the first run.</span>
+      </div>
+    </form>
+
+    <section id="results" hidden aria-label="Comparison results">
+      <div class="columns scores" id="scores"></div>
+      <section class="card" id="ranking-panel" hidden aria-labelledby="ranking-title">
+        <div class="section-head">
+          <div>
+            <h2 id="ranking-title">Candidate rankings</h2>
+            <p class="subtitle" id="ranking-caption">Select a candidate to inspect its attention map.</p>
+          </div>
+          <label class="compact">Order by <select id="rank-sort">
+            <option value="after">After rank</option>
+            <option value="before">Before rank</option>
+            <option value="gain">Largest rise</option>
+            <option value="loss">Largest drop</option>
+          </select></label>
+        </div>
+        <div class="ranking-scroll">
+          <table>
+            <thead><tr><th>Candidate</th><th>Before</th><th>After</th><th>Change</th></tr></thead>
+            <tbody id="rank-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <details class="card prompt-detail" id="checks-panel" hidden>
+        <summary>Verified attribute checks</summary>
+        <div class="check-scroll">
+          <table>
+            <thead><tr><th>Attribute</th><th>Target</th><th>Candidate A</th><th>Candidate B</th></tr></thead>
+            <tbody id="check-rows"></tbody>
+          </table>
+        </div>
+      </details>
+      <section class="card attention" aria-labelledby="attention-title">
+        <div class="section-head">
+          <div>
+            <h2 id="attention-title">Attention by word</h2>
+            <p class="subtitle" id="attention-scope">Weights from the selected source position to the prompt.</p>
+          </div>
+          <div class="form-selects">
+            <label class="compact" id="rank-focus-control" hidden>Candidate <select id="rank-focus"></select></label>
+            <label class="compact">Group by <select id="granularity"><option value="word">Word</option><option value="token">Token</option></select></label>
+          </div>
+        </div>
+        <div class="filters">
+          <label>Layer <select id="layer"></select></label>
+          <label>Head <select id="head"></select></label>
+          <label id="source-control">Source position <select id="source"></select></label>
+          <label>Show text <select id="section">
+            <option value="selected" hidden>Selected candidate</option>
+            <option value="evidence">Competing attribute values</option>
+            <option value="all">Full prompt</option><option value="product" selected>Query and candidates</option>
+            <option value="query">Search query</option><option value="title">Candidate A</option>
+            <option value="alternative">Candidate B</option>
+            <option value="instruction">Custom instruction</option>
+          </select></label>
+        </div>
+        <div class="analysis-grid">
+          <div id="strips" aria-live="polite"></div>
+          <aside class="mass">
+            <div class="feature-summary" id="feature-summary" hidden>
+              <h3>Attention by attribute</h3>
+              <div id="feature-mass"></div>
+              <p class="hint" id="feature-scope">Share within the marked candidate values.</p>
+            </div>
+            <h3>Attention by section</h3>
+            <div id="mass"></div>
+            <p class="hint">Hover over any word or token to read its weight. The difference uses aligned text.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="card overview" aria-labelledby="overview-title">
+        <div class="section-head">
+          <div>
+            <h2 id="overview-title">Catalog-title attention by layer and head</h2>
+            <p class="subtitle">After − before at the selected source position. Select a cell to inspect it above.</p>
+          </div>
+          <div id="matrix-scale" class="legend"></div>
+        </div>
+        <div class="matrix-scroll" id="matrix"></div>
+      </section>
+
+      <p class="note">Attention weights describe how the model routes information. Use the rankings or verdict scores to measure changes in the model's decisions.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+name,mode,query,before,after,candidate
+Camera: mount and sensor,product_matching,Reference camera | Mount=M43 | Sensor=20MP | Video=4K60,Find the most similar camera overall.,Match the reference lens mount and sensor resolution first.,Camera A | Mount=M43 | Sensor=20MP | Video=4K30
+Camera: mount and sensor,,,,,Camera B | Mount=RF | Sensor=24MP | Video=4K60
+Camera: mount and sensor,,,,,Camera C | Mount=M43 | Sensor=16MP | Video=4K60
+Dock: monitors and charging,pair,USB-C dock for two 4K displays and 100W charging,Choose the closest match for this request.,Prioritize support for two 4K displays over charging wattage.,"Dock A | Host=USB-C | Display=Dual HDMI, 4K | Charging=65W"
+Dock: monitors and charging,,,,,"Dock B | Host=USB-C | Display=Single HDMI, 4K | Charging=100W"

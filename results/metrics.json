@@ -1,0 +1,2190 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "revision": "a08cec3036ee1085a4863a0b730e5d3f1c2f8d04",
+  "torch": "2.9.1+cu128",
+  "transformers": "4.57.6",
+  "device": "NVIDIA GeForce RTX 5070",
+  "dtype": "bfloat16",
+  "wands_revision": "3b74dcf4ba29ab8ff3e6a50b5b09fc627cb882b5",
+  "query_count": 24,
+  "pair_count": 72,
+  "seed": 73,
+  "task": "Decide whether the catalog title is an exact match for the search query. A = exact match. B = partial, different or insufficient match. Answer with A or B.",
+  "added_instruction": "Check product type, brand, model number, size, material and quantity. Reject a candidate if it conflicts with any attribute explicitly requested in the query.",
+  "baseline": {
+    "mrr": 0.8055555555555556,
+    "rr_by_query": {
+      "11": 1.0,
+      "13": 1.0,
+      "44": 1.0,
+      "71": 1.0,
+      "80": 0.5,
+      "124": 0.41666666666666663,
+      "134": 0.5,
+      "165": 0.3333333333333333,
+      "186": 0.3333333333333333,
+      "206": 1.0,
+      "247": 0.5,
+      "281": 1.0,
+      "287": 1.0,
+      "291": 1.0,
+      "315": 1.0,
+      "323": 1.0,
+      "332": 1.0,
+      "337": 0.75,
+      "353": 1.0,
+      "357": 1.0,
+      "372": 1.0,
+      "417": 1.0,
+      "421": 0.5,
+      "434": 0.5
+    },
+    "exact_missed": 0,
+    "false_exact": 45,
+    "positive_counts": {
+      "Exact": 24,
+      "Partial": 23,
+      "Irrelevant": 22
+    },
+    "mean_attention_pct": {
+      "query": 0.3644054430979951,
+      "title": 0.8139644470955116,
+      "instruction": 0
+    }
+  },
+  "attributes": {
+    "mrr": 0.8113425925925926,
+    "rr_by_query": {
+      "11": 1.0,
+      "13": 0.75,
+      "44": 1.0,
+      "71": 0.75,
+      "80": 0.75,
+      "124": 0.6111111111111112,
+      "134": 0.5,
+      "165": 1.0,
+      "186": 0.5,
+      "206": 1.0,
+      "247": 0.5,
+      "281": 1.0,
+      "287": 1.0,
+      "291": 1.0,
+      "315": 1.0,
+      "323": 1.0,
+      "332": 1.0,
+      "337": 0.5,
+      "353": 1.0,
+      "357": 0.5,
+      "372": 1.0,
+      "417": 1.0,
+      "421": 0.5,
+      "434": 0.6111111111111112
+    },
+    "exact_missed": 0,
+    "false_exact": 48,
+    "positive_counts": {
+      "Exact": 24,
+      "Partial": 24,
+      "Irrelevant": 24
+    },
+    "mean_attention_pct": {
+      "query": 0.3133004025383141,
+      "title": 0.6662140574866903,
+      "instruction": 3.493977489112391
+    }
+  },
+  "mrr_gain": 0.0057870370370369795,
+  "min_mrr_gain": 0.03,
+  "decision": "baseline",
+  "pairs": [
+    {
+      "query_id": 11,
+      "query": "ombre rug",
+      "product_id": 28348,
+      "title": "round ruda ombre shag pink/purple area rug",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003521360718877986,
+          "title": 0.006097296660300344,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003298577561508864,
+          "title": 0.004884486967057455,
+          "instruction": 0.03526862074795645
+        }
+      }
+    },
+    {
+      "query_id": 11,
+      "query": "ombre rug",
+      "product_id": 30997,
+      "title": "round rose floral tufted wool red/green/black area rug",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0035396821331232786,
+          "title": 0.006331253709504381,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0032771433470770717,
+          "title": 0.005162067653145641,
+          "instruction": 0.03515251123462804
+        }
+      }
+    },
+    {
+      "query_id": 11,
+      "query": "ombre rug",
+      "product_id": 2050,
+      "title": "caulkins heavy duty adjustable metal bed frame with double rail center bar and 7-locking rug rollers",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": -0.125,
+        "score_a": 0.4687906503677368,
+        "choice": "B",
+        "top_token": " B",
+        "attention": {
+          "query": 0.0031272729975171387,
+          "title": 0.008948499875259586,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.125,
+        "score_a": 0.531209409236908,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0029983337153680623,
+          "title": 0.007724346229224466,
+          "instruction": 0.03353243399760686
+        }
+      }
+    },
+    {
+      "query_id": 13,
+      "query": "outdoor privacy wall",
+      "product_id": 36851,
+      "title": "polyethylene privacy screen",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.5,
+        "score_a": 0.8175744414329529,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0031113645527511835,
+          "title": 0.0034471406252123415,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0028184474213048816,
+          "title": 0.0029616491810884327,
+          "instruction": 0.03623246614006348
+        }
+      }
+    },
+    {
+      "query_id": 13,
+      "query": "outdoor privacy wall",
+      "product_id": 32132,
+      "title": "2 ft. h x 4 ft. w plastic privacy screen",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0030454076477326453,
+          "title": 0.011770860641263425,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002543399983551353,
+          "title": 0.00984090285783168,
+          "instruction": 0.035008648890652694
+        }
+      }
+    },
+    {
+      "query_id": 13,
+      "query": "outdoor privacy wall",
+      "product_id": 1359,
+      "title": "gillian 3 - bulb 22.75 '' h outdoor wall lantern",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0025106555258389562,
+          "title": 0.014166529232170433,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0022266714076977223,
+          "title": 0.011534730379935354,
+          "instruction": 0.03407418599817902
+        }
+      }
+    },
+    {
+      "query_id": 44,
+      "query": "chrome shower head and valve",
+      "product_id": 20788,
+      "title": "luxury thermostatic complete shower system with rough-in valve",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004024894878966734,
+          "title": 0.006190881933434866,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0036561980232363567,
+          "title": 0.0052200057107256725,
+          "instruction": 0.03474135532451328
+        }
+      }
+    },
+    {
+      "query_id": 44,
+      "query": "chrome shower head and valve",
+      "product_id": 2339,
+      "title": "premium 3-way rainfall multi function dual shower head",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.5,
+        "score_a": 0.622459352016449,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004029215080663562,
+          "title": 0.0069050436140969396,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0037111202836968005,
+          "title": 0.005743115616496652,
+          "instruction": 0.03509175080398563
+        }
+      }
+    },
+    {
+      "query_id": 44,
+      "query": "chrome shower head and valve",
+      "product_id": 35938,
+      "title": "30 semi-frameless bi-fold shower clear glass door , chrome",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0038003084482625127,
+          "title": 0.010921998618869111,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0034668251464609057,
+          "title": 0.009368288956466131,
+          "instruction": 0.03417274623643607
+        }
+      }
+    },
+    {
+      "query_id": 71,
+      "query": "infant girl crib bedding",
+      "product_id": 18877,
+      "title": "ruark chevron nursery 5 piece crib bedding set",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003434459329582751,
+          "title": 0.007541589729953557,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002965574763948098,
+          "title": 0.006268347555305809,
+          "instruction": 0.03513318170735147
+        }
+      }
+    },
+    {
+      "query_id": 71,
+      "query": "infant girl crib bedding",
+      "product_id": 30143,
+      "title": "lewis my cute little penguin antarctic baby nursery 5 piece crib bedding set",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0031671396282035857,
+          "title": 0.010157941054785624,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0027128666115459055,
+          "title": 0.00810287450440228,
+          "instruction": 0.034895393531769514
+        }
+      }
+    },
+    {
+      "query_id": 71,
+      "query": "infant girl crib bedding",
+      "product_id": 17389,
+      "title": "cramerton 100 % cotton baby sleeping bag",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0035048055287916213,
+          "title": 0.007366657897364348,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0030117984279058874,
+          "title": 0.005891476495889947,
+          "instruction": 0.03550033635110594
+        }
+      }
+    },
+    {
+      "query_id": 80,
+      "query": "7 draw white dresser",
+      "product_id": 40490,
+      "title": "adrianna 7 drawer dresser",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.5,
+        "score_a": 0.8175744414329529,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0062699581030756235,
+          "title": 0.006112201139330864,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.75,
+        "score_a": 0.8519527316093445,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.005615259113255888,
+          "title": 0.004895446298178285,
+          "instruction": 0.03480166678491514
+        }
+      }
+    },
+    {
+      "query_id": 80,
+      "query": "7 draw white dresser",
+      "product_id": 16943,
+      "title": "karson 7 drawer dresser",
+      "label": "Partial",
+      "baseline": {
+        "margin": 1.625,
+        "score_a": 0.8354835510253906,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0062133322935551405,
+          "title": 0.006298816675553098,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.75,
+        "score_a": 0.8519527316093445,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0055724540434312075,
+          "title": 0.00505796552170068,
+          "instruction": 0.03545663923432585
+        }
+      }
+    },
+    {
+      "query_id": 80,
+      "query": "7 draw white dresser",
+      "product_id": 4834,
+      "title": "warm white 7 - light led under cabinet puck light",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.375,
+        "score_a": 0.5926666259765625,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.00587572978110984,
+          "title": 0.007651985710253939,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0052018263668287545,
+          "title": 0.00591624241496902,
+          "instruction": 0.03426559251965955
+        }
+      }
+    },
+    {
+      "query_id": 124,
+      "query": "unique coffee tables",
+      "product_id": 5888,
+      "title": "lipscomb pedestal coffee table",
+      "label": "Exact",
+      "baseline": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003331410582177341,
+          "title": 0.0036386030551511794,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0030850826296955347,
+          "title": 0.0031318127585109323,
+          "instruction": 0.03550523248850368
+        }
+      }
+    },
+    {
+      "query_id": 124,
+      "query": "unique coffee tables",
+      "product_id": 20899,
+      "title": "christelle premium material block coffee table",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0035417102626524866,
+          "title": 0.004553461825707927,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0031284548458643258,
+          "title": 0.0038573629572056234,
+          "instruction": 0.03529726869601291
+        }
+      }
+    },
+    {
+      "query_id": 124,
+      "query": "unique coffee tables",
+      "product_id": 876,
+      "title": "mancuso 3 piece coffee table set",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003429083968512714,
+          "title": 0.007090232757036574,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003156321297865361,
+          "title": 0.005768623348558322,
+          "instruction": 0.03578515839762986
+        }
+      }
+    },
+    {
+      "query_id": 134,
+      "query": "black hanging bookshelf",
+      "product_id": 38649,
+      "title": "molina 5 piece tiered shelf",
+      "label": "Exact",
+      "baseline": {
+        "margin": 0.375,
+        "score_a": 0.5926666259765625,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004169168882071972,
+          "title": 0.0060805554385297,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.5,
+        "score_a": 0.622459352016449,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0035288621147628874,
+          "title": 0.004790634862729348,
+          "instruction": 0.036356499389512464
+        }
+      }
+    },
+    {
+      "query_id": 134,
+      "query": "black hanging bookshelf",
+      "product_id": 38513,
+      "title": "maurice full loft bed with desk and bookcase",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.25,
+        "score_a": 0.562176525592804,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003932887513656169,
+          "title": 0.00673875272332225,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.375,
+        "score_a": 0.5926666259765625,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0032894090400077403,
+          "title": 0.0054783610394224524,
+          "instruction": 0.03565518211689778
+        }
+      }
+    },
+    {
+      "query_id": 134,
+      "query": "black hanging bookshelf",
+      "product_id": 4289,
+      "title": "brightech trilage arc floor lamp w/marble base - 3 lights hanging over the couch from behind - multi head arching tree lamp - for mid century , modern & contemporary rooms - black",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0034399180149193853,
+          "title": 0.018583966128062457,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002954740572022274,
+          "title": 0.014944994465622585,
+          "instruction": 0.03193180946982466
+        }
+      }
+    },
+    {
+      "query_id": 165,
+      "query": "kitchen storage shelves",
+      "product_id": 34854,
+      "title": "donan 31.89 '' h x 29.13 '' w x 13.78 '' d multi-purpose 3-shelf wire shelving unit",
+      "label": "Exact",
+      "baseline": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0026305953797418624,
+          "title": 0.01751013217290165,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.375,
+        "score_a": 0.7981867790222168,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002091653150273487,
+          "title": 0.01475306939391885,
+          "instruction": 0.03220989265537355
+        }
+      }
+    },
+    {
+      "query_id": 165,
+      "query": "kitchen storage shelves",
+      "product_id": 39398,
+      "title": "4-tier kitchen slilm rolling storage cart out trolley shelve",
+      "label": "Partial",
+      "baseline": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002861759392544627,
+          "title": 0.008207690058043227,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0023007239506114274,
+          "title": 0.007033276473521255,
+          "instruction": 0.03542494158318732
+        }
+      }
+    },
+    {
+      "query_id": 165,
+      "query": "kitchen storage shelves",
+      "product_id": 26285,
+      "title": "nusteel etched antique copper 1 qt stainless steel canister , beautiful food storage container for kitchen counter , tea , sugar , coffee , caddy , flour canister with rubber seal lid,7d873de0129d4c50a8623c6fa0d4d0d0",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0026296371361240745,
+          "title": 0.020109369135752786,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0021226337703410536,
+          "title": 0.016712457876565168,
+          "instruction": 0.02997816595598124
+        }
+      }
+    },
+    {
+      "query_id": 186,
+      "query": "board game storage cabinet",
+      "product_id": 21673,
+      "title": "dart board cabinet in chocolate",
+      "label": "Exact",
+      "baseline": {
+        "margin": 0.5,
+        "score_a": 0.622459352016449,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003689369943458587,
+          "title": 0.005879033589735627,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002948790119262412,
+          "title": 0.004521217517321929,
+          "instruction": 0.035403413930907845
+        }
+      }
+    },
+    {
+      "query_id": 186,
+      "query": "board game storage cabinet",
+      "product_id": 7928,
+      "title": "brielle 12 pair shoe storage cabinet",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003715642844326794,
+          "title": 0.007566678017610684,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0029336633160710335,
+          "title": 0.005984276765957475,
+          "instruction": 0.035205222651711665
+        }
+      }
+    },
+    {
+      "query_id": 186,
+      "query": "board game storage cabinet",
+      "product_id": 27870,
+      "title": "chehalis 35.4 '' h x 34.6 '' w x 15.7 '' d 3 tiers kitchen multifunctional storage cabinet rack",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0030699232302140445,
+          "title": 0.01642599889601115,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.625,
+        "score_a": 0.8354835510253906,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0023701832396909595,
+          "title": 0.013989081213367172,
+          "instruction": 0.03149880324781407
+        }
+      }
+    },
+    {
+      "query_id": 206,
+      "query": "grill cover 73",
+      "product_id": 29046,
+      "title": "bbq grill cover - fits up to 73 ''",
+      "label": "Exact",
+      "baseline": {
+        "margin": 2.0,
+        "score_a": 0.8807970285415649,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004197082744212821,
+          "title": 0.008725705178221688,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 2.0,
+        "score_a": 0.8807970285415649,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0035217104596085846,
+          "title": 0.006807897763792425,
+          "instruction": 0.034934261959278956
+        }
+      }
+    },
+    {
+      "query_id": 206,
+      "query": "grill cover 73",
+      "product_id": 2167,
+      "title": "grill cover - fits up to 58 ''",
+      "label": "Partial",
+      "baseline": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004125915962504223,
+          "title": 0.007091721490724012,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003472275915555656,
+          "title": 0.005438977619633079,
+          "instruction": 0.035010592808248475
+        }
+      }
+    },
+    {
+      "query_id": 206,
+      "query": "grill cover 73",
+      "product_id": 5847,
+      "title": "universal propane gauge level indicator leak detector gas pressure meter for rv camper , bbq gas grill , heater and more appliances-type 1 connection",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003341866860864684,
+          "title": 0.014898996974807233,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0027922738809138536,
+          "title": 0.011948375657084398,
+          "instruction": 0.03201396523218136
+        }
+      }
+    },
+    {
+      "query_id": 247,
+      "query": "beaded curtains",
+      "product_id": 6323,
+      "title": "ellerman rayon small flowers graphic print & text semi-sheer single curtain panel",
+      "label": "Exact",
+      "baseline": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002899646700825542,
+          "title": 0.008330439406563528,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0027842490235343575,
+          "title": 0.0070596705336356536,
+          "instruction": 0.03455470164772123
+        }
+      }
+    },
+    {
+      "query_id": 247,
+      "query": "beaded curtains",
+      "product_id": 12093,
+      "title": "2 piece drums picture of a drum kit percussion instrument standing on a plain background kitchen curtain set",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.0,
+        "score_a": 0.5,
+        "choice": "B",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002796875574858859,
+          "title": 0.010988807887770236,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.25,
+        "score_a": 0.562176525592804,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0026695350534282625,
+          "title": 0.009528780879918486,
+          "instruction": 0.033780773883336224
+        }
+      }
+    },
+    {
+      "query_id": 247,
+      "query": "beaded curtains",
+      "product_id": 881,
+      "title": "telford beaded dragonfly square pillow cover & insert",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0031712265335954726,
+          "title": 0.006092094292398542,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002907400601543486,
+          "title": 0.0049794552905950695,
+          "instruction": 0.035310288236360066
+        }
+      }
+    },
+    {
+      "query_id": 281,
+      "query": "brunk ship wheel",
+      "product_id": 24366,
+      "title": "brunk ship wheel sculpture",
+      "label": "Exact",
+      "baseline": {
+        "margin": 3.25,
+        "score_a": 0.9626730680465698,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0032433422456961125,
+          "title": 0.005325907812220976,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 2.25,
+        "score_a": 0.9046505093574524,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0027953985263593495,
+          "title": 0.003949448495404795,
+          "instruction": 0.0355207467218861
+        }
+      }
+    },
+    {
+      "query_id": 281,
+      "query": "brunk ship wheel",
+      "product_id": 30393,
+      "title": "nautical boat ship steering wheel wall décor",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.25,
+        "score_a": 0.562176525592804,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0033598247391637415,
+          "title": 0.005796445766463876,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.375,
+        "score_a": 0.5926666259765625,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0028799015271943063,
+          "title": 0.004731342982267961,
+          "instruction": 0.03549079586809967
+        }
+      }
+    },
+    {
+      "query_id": 281,
+      "query": "brunk ship wheel",
+      "product_id": 2754,
+      "title": "hand carved ship anchor with life ring and hook nautical wall décor",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.125,
+        "score_a": 0.531209409236908,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003191404219251126,
+          "title": 0.006986276581301354,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.5,
+        "score_a": 0.622459352016449,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0027184608625248075,
+          "title": 0.005722709407564253,
+          "instruction": 0.03519282562774606
+        }
+      }
+    },
+    {
+      "query_id": 287,
+      "query": "cover set for outdoor furniture",
+      "product_id": 31350,
+      "title": "fairfield 8 piece water resistant patio furniture cover set",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.5,
+        "score_a": 0.8175744414329529,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.00438074633711949,
+          "title": 0.007474313519196585,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.625,
+        "score_a": 0.8354835510253906,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0034910289687104523,
+          "title": 0.005999910645186901,
+          "instruction": 0.03447568176488858
+        }
+      }
+    },
+    {
+      "query_id": 287,
+      "query": "cover set for outdoor furniture",
+      "product_id": 39228,
+      "title": "wayfair basics water resistant patio dining set cover with 2 years",
+      "label": "Partial",
+      "baseline": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004499387723626569,
+          "title": 0.009049386047990993,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003517216944601387,
+          "title": 0.007726335315965116,
+          "instruction": 0.034519127060775645
+        }
+      }
+    },
+    {
+      "query_id": 287,
+      "query": "cover set for outdoor furniture",
+      "product_id": 8241,
+      "title": "3pcs patio bistro set with 2 folding chairs & table outdoor dining furniture w/ round textured tempered glass tabletop , rust-free steel frame , space saving for balcony , yard",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003605887803132646,
+          "title": 0.016025379198254086,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.5,
+        "score_a": 0.8175744414329529,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0028069959225831553,
+          "title": 0.013587818590167444,
+          "instruction": 0.03126225678715855
+        }
+      }
+    },
+    {
+      "query_id": 291,
+      "query": "front door cabinet with doors",
+      "product_id": 38372,
+      "title": "mcglade 1 door accent cabinet",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.375,
+        "score_a": 0.7981867790222168,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004211277613649145,
+          "title": 0.006820004840847105,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.625,
+        "score_a": 0.8354835510253906,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0035235292743891478,
+          "title": 0.005390207457821816,
+          "instruction": 0.035421320906607434
+        }
+      }
+    },
+    {
+      "query_id": 291,
+      "query": "front door cabinet with doors",
+      "product_id": 15417,
+      "title": "alioth 1 door accent cabinet",
+      "label": "Partial",
+      "baseline": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004225178563501686,
+          "title": 0.006267218588618562,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0035068197757937014,
+          "title": 0.005254859657725319,
+          "instruction": 0.035504958214005455
+        }
+      }
+    },
+    {
+      "query_id": 291,
+      "query": "front door cabinet with doors",
+      "product_id": 16088,
+      "title": "kids electric ride on car 12v powered boys girls motorized vehicles with 2.4g bluetooth remote control double door horn led front lights mp3 music ( blue )",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": -0.5,
+        "score_a": 0.3775406777858734,
+        "choice": "B",
+        "top_token": " B",
+        "attention": {
+          "query": 0.003527604872942902,
+          "title": 0.016267007114947774,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002809769197483547,
+          "title": 0.013266514899441972,
+          "instruction": 0.03154965877183713
+        }
+      }
+    },
+    {
+      "query_id": 315,
+      "query": "medium clips",
+      "product_id": 36813,
+      "title": "gem paper clips , plastic , medium size , 500/box",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0035798275494016707,
+          "title": 0.011729575751814991,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0028342748410068452,
+          "title": 0.010441931459354237,
+          "instruction": 0.03566913871327415
+        }
+      }
+    },
+    {
+      "query_id": 315,
+      "query": "medium clips",
+      "product_id": 31776,
+      "title": "bottom hanger with adjustable cushion clips for skirt/pants",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.125,
+        "score_a": 0.531209409236908,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.00328534102300182,
+          "title": 0.006533744468470104,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.5,
+        "score_a": 0.622459352016449,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002851802157238126,
+          "title": 0.005281145262415521,
+          "instruction": 0.03636679542250931
+        }
+      }
+    },
+    {
+      "query_id": 315,
+      "query": "medium clips",
+      "product_id": 58,
+      "title": "medium memory foam charcoal infused body pillow",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0034823609166778624,
+          "title": 0.0056918764021247625,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002912960189860314,
+          "title": 0.004560406523523852,
+          "instruction": 0.03608979798445944
+        }
+      }
+    },
+    {
+      "query_id": 323,
+      "query": "hub leaning full length mirror",
+      "product_id": 37613,
+      "title": "hub leaning full length mirror",
+      "label": "Exact",
+      "baseline": {
+        "margin": 5.625,
+        "score_a": 0.9964063763618469,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004810032492969185,
+          "title": 0.005535455391509458,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 3.875,
+        "score_a": 0.9796676635742188,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0038190633058547974,
+          "title": 0.004191264015389606,
+          "instruction": 0.03519560894346796
+        }
+      }
+    },
+    {
+      "query_id": 323,
+      "query": "hub leaning full length mirror",
+      "product_id": 4613,
+      "title": "manzelli wall mirror mirror",
+      "label": "Partial",
+      "baseline": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004922446678392589,
+          "title": 0.005030329688452184,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003880420554196462,
+          "title": 0.0036848768941126764,
+          "instruction": 0.03633754661132116
+        }
+      }
+    },
+    {
+      "query_id": 323,
+      "query": "hub leaning full length mirror",
+      "product_id": 32771,
+      "title": "full-length grill cover pro 575 ( pro 22 )",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 1.375,
+        "score_a": 0.7981867790222168,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004151877947151661,
+          "title": 0.011460474692285061,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003393928345758468,
+          "title": 0.009509490570053458,
+          "instruction": 0.034696092960075475
+        }
+      }
+    },
+    {
+      "query_id": 332,
+      "query": "attleboro drum coffee table",
+      "product_id": 31058,
+      "title": "attleboro drum coffee table",
+      "label": "Exact",
+      "baseline": {
+        "margin": 5.875,
+        "score_a": 0.9971990585327148,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004622477455995977,
+          "title": 0.005340386094758287,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 4.375,
+        "score_a": 0.9875683188438416,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004195379471639171,
+          "title": 0.004807482924661599,
+          "instruction": 0.034715918300207704
+        }
+      }
+    },
+    {
+      "query_id": 332,
+      "query": "attleboro drum coffee table",
+      "product_id": 41751,
+      "title": "cutshaw mid-century modern walnut finished coffee table",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.125,
+        "score_a": 0.531209409236908,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0043464089976623654,
+          "title": 0.005565593019127846,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0038315968704409897,
+          "title": 0.00470463398960419,
+          "instruction": 0.03458548501657788
+        }
+      }
+    },
+    {
+      "query_id": 332,
+      "query": "attleboro drum coffee table",
+      "product_id": 4615,
+      "title": "poulan 4 piece coffee table tray set",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.125,
+        "score_a": 0.531209409236908,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004468136088689789,
+          "title": 0.006615093705477193,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003913896391168237,
+          "title": 0.005334630244760774,
+          "instruction": 0.03469565352133941
+        }
+      }
+    },
+    {
+      "query_id": 337,
+      "query": "iittala bowl",
+      "product_id": 19853,
+      "title": "alvar aalto salad bowl",
+      "label": "Exact",
+      "baseline": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004174219211563468,
+          "title": 0.005949891405180097,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003519655088894069,
+          "title": 0.00485197632224299,
+          "instruction": 0.0352182292699581
+        }
+      }
+    },
+    {
+      "query_id": 337,
+      "query": "iittala bowl",
+      "product_id": 11154,
+      "title": "shalanda 8 oz . dessert bowl",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003997321880888194,
+          "title": 0.008284166076919064,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.375,
+        "score_a": 0.5926666259765625,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003428999101743102,
+          "title": 0.0065548445854801685,
+          "instruction": 0.035104240727378055
+        }
+      }
+    },
+    {
+      "query_id": 337,
+      "query": "iittala bowl",
+      "product_id": 2272,
+      "title": "single bowl 33 '' l x 22 '' w farmhouse/apron kitchen sink",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.5,
+        "score_a": 0.622459352016449,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0033853308123070747,
+          "title": 0.009876853888272308,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0029229208012111485,
+          "title": 0.008157323871273547,
+          "instruction": 0.03407201984373387
+        }
+      }
+    },
+    {
+      "query_id": 353,
+      "query": "pennfield playhouse",
+      "product_id": 21619,
+      "title": "pennfield playhouse",
+      "label": "Exact",
+      "baseline": {
+        "margin": 6.75,
+        "score_a": 0.9988304972648621,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003368167468579486,
+          "title": 0.00512045732466504,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 4.5,
+        "score_a": 0.9890130758285522,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0029046767158433795,
+          "title": 0.004075927601661533,
+          "instruction": 0.03512646089075133
+        }
+      }
+    },
+    {
+      "query_id": 353,
+      "query": "pennfield playhouse",
+      "product_id": 34148,
+      "title": "neighborhood fun center™",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0034613080497365445,
+          "title": 0.00513888435671106,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0029375156154856086,
+          "title": 0.00394715677248314,
+          "instruction": 0.03580286649230402
+        }
+      }
+    },
+    {
+      "query_id": 353,
+      "query": "pennfield playhouse",
+      "product_id": 650,
+      "title": "enormous play top bird cage with toy hook",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.25,
+        "score_a": 0.562176525592804,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0036227069213055074,
+          "title": 0.0058384089497849345,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.125,
+        "score_a": 0.531209409236908,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002920532278949395,
+          "title": 0.004564187183859758,
+          "instruction": 0.03626865979458671
+        }
+      }
+    },
+    {
+      "query_id": 357,
+      "query": "tall free standing pet gate",
+      "product_id": 20376,
+      "title": "3 panel free standing pet gate",
+      "label": "Exact",
+      "baseline": {
+        "margin": 2.5,
+        "score_a": 0.9241418242454529,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0038440685893874615,
+          "title": 0.006784687386243604,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0032545726862736046,
+          "title": 0.005487916001584381,
+          "instruction": 0.035565159138059244
+        }
+      }
+    },
+    {
+      "query_id": 357,
+      "query": "tall free standing pet gate",
+      "product_id": 28785,
+      "title": "3-panel free standing pet gate",
+      "label": "Partial",
+      "baseline": {
+        "margin": 2.25,
+        "score_a": 0.9046505093574524,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0037213931209407747,
+          "title": 0.006979389741900377,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0031617925269529223,
+          "title": 0.005697606786270626,
+          "instruction": 0.035218943856307305
+        }
+      }
+    },
+    {
+      "query_id": 357,
+      "query": "tall free standing pet gate",
+      "product_id": 184,
+      "title": "birillo free standing toilet paper holder",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003742581815458834,
+          "title": 0.0053459592163562775,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.375,
+        "score_a": 0.5926666259765625,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.00315545397461392,
+          "title": 0.004011043143691495,
+          "instruction": 0.035565927653806284
+        }
+      }
+    },
+    {
+      "query_id": 372,
+      "query": "verden callan",
+      "product_id": 2348,
+      "title": "verden callan reversible comforter set",
+      "label": "Exact",
+      "baseline": {
+        "margin": 2.5,
+        "score_a": 0.9241418242454529,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004504537035245448,
+          "title": 0.007932876353152096,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.625,
+        "score_a": 0.8354835510253906,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004038960672914982,
+          "title": 0.0059154811897315085,
+          "instruction": 0.03631574992323294
+        }
+      }
+    },
+    {
+      "query_id": 372,
+      "query": "verden callan",
+      "product_id": 20310,
+      "title": "callan asheville single dummy door lever",
+      "label": "Partial",
+      "baseline": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004363494401331991,
+          "title": 0.006825658376328647,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003905458957888186,
+          "title": 0.005329203995643184,
+          "instruction": 0.0357476958015468
+        }
+      }
+    },
+    {
+      "query_id": 372,
+      "query": "verden callan",
+      "product_id": 5181,
+      "title": "callan 17.25 '' gray table lamp",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 1.5,
+        "score_a": 0.8175744414329529,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.004175362264504656,
+          "title": 0.011396438349038363,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0036916472017765045,
+          "title": 0.008898577827494591,
+          "instruction": 0.035041801806073636
+        }
+      }
+    },
+    {
+      "query_id": 417,
+      "query": "twin bed frame",
+      "product_id": 41926,
+      "title": "ashpreet twin standard bed with trundle",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002776934066787362,
+          "title": 0.005694727384252474,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.5,
+        "score_a": 0.8175744414329529,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0024414927465841174,
+          "title": 0.004699167096987367,
+          "instruction": 0.03607460438797716
+        }
+      }
+    },
+    {
+      "query_id": 417,
+      "query": "twin bed frame",
+      "product_id": 35191,
+      "title": "bebble twin loft bed with desk and shelves",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0027158597949892282,
+          "title": 0.006848727760370821,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002404900034889579,
+          "title": 0.00562699326837901,
+          "instruction": 0.03589532170735765
+        }
+      }
+    },
+    {
+      "query_id": 417,
+      "query": "twin bed frame",
+      "product_id": 6636,
+      "title": "batma bunk bed accessories",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.5,
+        "score_a": 0.622459352016449,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0025820280134212226,
+          "title": 0.0038386214000638574,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0023553027713205665,
+          "title": 0.002923447696957737,
+          "instruction": 0.035789038258371875
+        }
+      }
+    },
+    {
+      "query_id": 421,
+      "query": "dining room tables",
+      "product_id": 16678,
+      "title": "yeary mid-century modern rectangular dining table",
+      "label": "Exact",
+      "baseline": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003225690103136003,
+          "title": 0.005674956308212131,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002849119046004489,
+          "title": 0.0048075185040943325,
+          "instruction": 0.036355138014187105
+        }
+      }
+    },
+    {
+      "query_id": 421,
+      "query": "dining room tables",
+      "product_id": 25058,
+      "title": "weatherholt 5 - piece counter height dining set",
+      "label": "Partial",
+      "baseline": {
+        "margin": 1.25,
+        "score_a": 0.7772998809814453,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.003055159031646326,
+          "title": 0.008377704041777179,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 1.125,
+        "score_a": 0.7549149990081787,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0026237676211167127,
+          "title": 0.0066942239354830235,
+          "instruction": 0.035613235930213705
+        }
+      }
+    },
+    {
+      "query_id": 421,
+      "query": "dining room tables",
+      "product_id": 8137,
+      "title": "plastic chair for dining room , outdoor chair plastic chair",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 0.875,
+        "score_a": 0.7057850360870361,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0030720305221620947,
+          "title": 0.00765728707483504,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.5,
+        "score_a": 0.622459352016449,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0026997588283848017,
+          "title": 0.0065748695633374155,
+          "instruction": 0.03581478352134582
+        }
+      }
+    },
+    {
+      "query_id": 434,
+      "query": "bathroom lighting",
+      "product_id": 40684,
+      "title": "collier 5-light dimmable vanity light",
+      "label": "Exact",
+      "baseline": {
+        "margin": 0.75,
+        "score_a": 0.6791787147521973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002180837094783783,
+          "title": 0.006060035855625756,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0018202972132712603,
+          "title": 0.005042561897425912,
+          "instruction": 0.036167584781651385
+        }
+      }
+    },
+    {
+      "query_id": 434,
+      "query": "bathroom lighting",
+      "product_id": 24255,
+      "title": "wyble 3 - light lantern geometric chandelier",
+      "label": "Partial",
+      "baseline": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0021717867930419743,
+          "title": 0.007553730247309431,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.001845172606408596,
+          "title": 0.00649669612175785,
+          "instruction": 0.03610433990252204
+        }
+      }
+    },
+    {
+      "query_id": 434,
+      "query": "bathroom lighting",
+      "product_id": 5,
+      "title": "vogan 33 '' single bathroom vanity",
+      "label": "Irrelevant",
+      "baseline": {
+        "margin": 1.0,
+        "score_a": 0.7310585975646973,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.002168230595998466,
+          "title": 0.006939535582205281,
+          "instruction": 0
+        }
+      },
+      "attributes": {
+        "margin": 0.625,
+        "score_a": 0.6513549089431763,
+        "choice": "A",
+        "top_token": " A",
+        "attention": {
+          "query": 0.0018773910123854876,
+          "title": 0.005872115929378197,
+          "instruction": 0.036328877409687266
+        }
+      }
+    }
+  ],
+  "peak_allocated_mib": 1173.7
+}
