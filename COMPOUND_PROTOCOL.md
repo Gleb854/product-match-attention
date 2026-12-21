@@ -12,3 +12,11 @@ Can the same local model apply a rule with several mandatory checks and ordered 
 ## Follow-up after the initial run
 
 The checklist still allowed mandatory violations. Apply a deterministic mandatory-eligibility filter to the rules-only choices. When exactly one listing qualifies, use it. When both qualify, keep the generated choice. This follow-up uses verified fixture fields and measures the hybrid pipeline's decisions. Compare its violation rate and accuracy on the same orders. Also compare the two policy prompts within each order and report how often the rules-only prompt raises the decisive field's attention share under its own policy.
+
+## Follow-up: answer readout and position bias
+
+The first run decided from the first label of a greedy response. Qwen3-1.7B wrote `**A**` in 92 of 96 rules-only decisions, while the reference winner sat in slot A half the time. Its next-token probability on ` A` and ` B` after `Verdict:` was close to zero, because the response opens with ` **`.
+
+- Add a readout that covers both answer formats. The probability of A is P(` A`) + P(` **`) × P(`A` after ` **`), and the same for B.
+- Add an order-balanced choice. For each profile and treatment, average a listing's margin over the two listing orders, counting it as A in one and as B in the other. Apply the mandatory filter to the balanced choice as well.
+- Report correct decisions, the share of A choices and mandatory violations for the generated label, the new readout and the balanced choice, with and without the filter. Pairs, profiles, prompts and attention measures are unchanged.

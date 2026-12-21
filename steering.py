@@ -96,7 +96,7 @@ def compare_order(matcher, case, order):
         mass = evidence_mass(trace, values)
         combined = sum(mass)
         runs.append({
-            **trace.scores, "target": target, "correct": trace.scores["choice"] == target,
+            **trace.scores, "target": target, "correct": trace.scores["label_choice"] == target,
             "token_count": len(trace.tokens), "evidence_mass": mass,
             "evidence_share": [item / combined for item in mass],
         })
@@ -112,15 +112,29 @@ def compare_order(matcher, case, order):
     }
 
 
+def balanced_choices(outcomes):
+    """Average each listing's margin over both candidate orders, so a fixed preference for slot A cancels."""
+    first, second = outcomes
+    rows = []
+    for attribute in range(2):
+        # Positive values favor the first listing, which carries the first attribute's requested value.
+        margin = (first["runs"][attribute]["label_margin"] - second["runs"][attribute]["label_margin"]) / 2
+        listing = 0 if margin > 0 else 1
+        rows.append({"margin": margin, "listing": listing, "correct": listing == attribute})
+    return rows
+
+
 def run(matcher, progress=print, *, explicit=False):
     results = []
     for index, case in enumerate(cases(), 1):
         if explicit:
             case["instructions"] = explicit_instructions(case)
         outcomes = [compare_order(matcher, case, order) for order in ([0, 1], [1, 0])]
+        balanced = balanced_choices(outcomes)
         results.append({
             **case, "orders": outcomes, "robust_switch": all(row["correct_switch"] for row in outcomes),
             "robust_generated_switch": all(row["generated_switch"] for row in outcomes),
+            "balanced": balanced, "balanced_switch": all(row["correct"] for row in balanced),
         })
         if index % 6 == 0:
             progress(f"{matcher.info['model']} ({'explicit value' if explicit else 'priority word'}): {index}/{len(FIXTURES)} cases")
@@ -129,9 +143,19 @@ def run(matcher, progress=print, *, explicit=False):
     return {
         **matcher.info, "policy": "explicit_value" if explicit else "priority_word",
         "case_count": len(results), "order_count": len(orders), "comparison_count": len(runs),
+        "plain_label_mass": mean(run["plain_label_mass"] for run in runs),
+        "label_mass": mean(run["label_mass"] for run in runs),
+        "plain_correct": sum(run["choice"] == run["target"] for run in runs),
         "correct": sum(run["correct"] for run in runs),
+        "label_a": sum(run["label_choice"] == "A" for run in runs),
         "switches": sum(order["correct_switch"] for order in orders),
         "robust_switches": sum(case["robust_switch"] for case in results),
+        "balanced_decisions": sum(len(case["balanced"]) for case in results),
+        "balanced_correct": sum(row["correct"] for case in results for row in case["balanced"]),
+        "balanced_switches": sum(case["balanced_switch"] for case in results),
+        # Added after the first rerun: did the priority move the balanced margin toward the prioritized listing?
+        "balanced_toward_priority": sum(case["balanced"][0]["margin"] > case["balanced"][1]["margin"]
+                                        for case in results),
         "generated_correct": sum(row["generated_correct"] for row in runs),
         "generated_unparsed": sum(row["generated_choice"] is None for row in runs),
         "generated_switches": sum(order["generated_switch"] for order in orders),
@@ -168,41 +192,75 @@ def render_report(models):
         "One word in the prompt changes which attribute is mandatory. Each pair is evaluated in both candidate orders. "
         "[Protocol](../STEERING_PROTOCOL.md)",
         "",
-        "| Model | Correct choices | Correct switches | Robust switches in both orders | Mean evidence-share change | Mean evidence-mass change |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "A choice is the more probable answer label. Qwen3-1.7B usually opens its answer with `**`, so each label "
+        "counts in either form: ` A`, or `**` followed by `A`. The order-balanced choice averages a listing's "
+        "margin over the two candidate orders, which cancels a fixed preference for the first slot.",
+        "",
+        "| Model | Policy | Probability on ` A` and ` B` | Probability on A and B in either form | Correct choices "
+        "| A choices | Correct order-balanced choices | Order-balanced switches |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for model in models:
-        lines.append(f"| {model['model']} | {model['correct']}/{model['comparison_count']} | "
-                     f"{model['switches']}/{model['order_count']} | {model['robust_switches']}/{model['case_count']} | "
-                     f"{model['mean_evidence_share_delta_pp']:+.2f} pp | {model['mean_evidence_mass_delta_pp']:+.3f} pp |")
+        for variant in (model, model["explicit"]):
+            lines.append(f"| {variant['model']} | {variant['policy'].replace('_', ' ')} | "
+                         f"{variant['plain_label_mass']:.1%} | {variant['label_mass']:.1%} | "
+                         f"{variant['correct']}/{variant['comparison_count']} | "
+                         f"{variant['label_a']}/{variant['comparison_count']} | "
+                         f"{variant['balanced_correct']}/{variant['balanced_decisions']} | "
+                         f"{variant['balanced_switches']}/{variant['case_count']} |")
     focus = models[-1]
+    explicit = focus["explicit"]
+    lines.extend([
+        "",
+        f"The correct label is A in half of the comparisons. The larger model chose A in "
+        f"{focus['label_a']}/{focus['comparison_count']} priority-word comparisons and "
+        f"{explicit['label_a']}/{explicit['comparison_count']} explicit-value comparisons. "
+        f"With the slot preference averaged out, the explicit value picked the listing with the required value in "
+        f"{explicit['balanced_correct']}/{explicit['balanced_decisions']} decisions. "
+        f"The priority word did so in {focus['balanced_correct']}/{focus['balanced_decisions']}.",
+        "",
+        "The next measure was added after these results were in. For each case, it compares the balanced margin "
+        "under the two priorities and checks whether it moves toward the listing with the prioritized attribute. "
+        + " ".join(f"{model['model']}: priority word {model['balanced_toward_priority']}/{model['case_count']}, "
+                   f"explicit value {model['explicit']['balanced_toward_priority']}/{model['case_count']}."
+                   for model in models)
+        + f" On the larger model, attention to the prioritized values rose in "
+        f"{focus['attention_share_positive_orders']}/{focus['order_count']} priority-word orders, while the "
+        f"balanced margin moved toward that listing in {focus['balanced_toward_priority']}/{focus['case_count']} cases.",
+        "",
+        "## Attention to the attribute values",
+        "",
+        "| Model | Orders with a shift toward the prioritized attribute | Mean evidence-share change | Mean evidence-mass change |",
+        "| --- | ---: | ---: | ---: |",
+    ])
+    for model in models:
+        lines.append(f"| {model['model']} | {model['attention_share_positive_orders']}/{model['order_count']} | "
+                     f"{model['mean_evidence_share_delta_pp']:+.2f} pp | {model['mean_evidence_mass_delta_pp']:+.3f} pp |")
     detail = display_case(focus)
     primary = detail["orders"][0]["runs"]
     changes = [100 * order["evidence_share_delta"][0] for order in detail["orders"]]
     lines.extend([
         "",
-        "Evidence share uses only the four attribute value spans as its denominator. Evidence mass uses all "
-        "positions in the rendered prompt as its denominator. Both measures average decision-token attention "
-        "over layers and heads. "
-        f"The larger checkpoint had a positive shift toward the prioritized attribute in "
-        f"{focus['attention_share_positive_orders']}/{focus['order_count']} candidate orders. "
-        f"It produced {focus['switches']} correct switches by A/B margin.",
+        "These rows use the priority-word prompts. Evidence share uses only the four attribute value spans as its "
+        "denominator. Evidence mass uses all positions in the rendered prompt as its denominator. Both measures "
+        "average decision-token attention over layers and heads. "
+        f"The larger model made {focus['switches']}/{focus['order_count']} correct switches by label probability. "
         f"The priority edits kept the same token count in both prompts for "
         f"{focus['equal_token_count_orders']}/{focus['order_count']} orders on the larger model.",
         "",
         "## Example in the explorer",
         "",
         f"For **{detail['name']}**, changing the priority from **{detail['attributes'][0]}** to "
-        f"**{detail['attributes'][1]}** moved the A − B margin from {primary[0]['margin']:+.3f} "
-        f"to {primary[1]['margin']:+.3f}. The choices were {primary[0]['choice']} and {primary[1]['choice']}. "
-        f"The shift in relative evidence attention was {changes[0]:+.2f} pp in the original order "
-        f"and {changes[1]:+.2f} pp with the candidates swapped.",
+        f"**{detail['attributes'][1]}** moved the A − B margin from {primary[0]['label_margin']:+.3f} "
+        f"to {primary[1]['label_margin']:+.3f}. The choices were {primary[0]['label_choice']} and "
+        f"{primary[1]['label_choice']}. The shift in relative evidence attention was {changes[0]:+.2f} pp "
+        f"in the original order and {changes[1]:+.2f} pp with the candidates swapped.",
         "",
     ])
     failure = next((case for case in focus["cases"] if not case["robust_switch"]), None)
     if failure:
         order = next(row for row in failure["orders"] if not row["correct_switch"])
-        observed = " → ".join(run["choice"] for run in order["runs"])
+        observed = " → ".join(run["label_choice"] for run in order["runs"])
         targets = " → ".join(run["target"] for run in order["runs"])
         lines.extend([
             "## Where the edit failed",
@@ -227,17 +285,17 @@ def render_report(models):
                          f"{variant['generated_switches']}/{variant['order_count']} | "
                          f"{variant['robust_generated_switches']}/{variant['case_count']} | "
                          f"{variant['generated_unparsed']} |")
-    explicit = display_case(focus["explicit"])
+    example = display_case(explicit)
     explicit_choices = [" → ".join(run["generated_choice"] or "unparsed" for run in order["runs"])
-                        for order in explicit["orders"]]
+                        for order in example["orders"]]
     lines.extend([
         "",
         f"The larger model generated A {focus['generated_a']}/{focus['comparison_count']} times with the priority word. "
         f"The explicit-value control generated A {focus['explicit']['generated_a']}/{focus['comparison_count']} times.",
         "",
-        f"The explorer's explicit-value example uses **{explicit['name']}**. It generated choices "
+        f"The explorer's explicit-value example uses **{example['name']}**. It generated choices "
         f"**{explicit_choices[0]}** in the original order and **{explicit_choices[1]}** in the reversed order "
-        f"as the required attribute changed from {explicit['attributes'][0]} to {explicit['attributes'][1]}.",
+        f"as the required attribute changed from {example['attributes'][0]} to {example['attributes'][1]}.",
         "",
         "The fixtures measure instruction following in explicit tradeoffs. The WANDS pilot measures performance "
         "on human relevance judgments, where both the candidate set and the scoring task differ. "

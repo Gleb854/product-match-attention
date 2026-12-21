@@ -145,8 +145,9 @@ display(HTML(
 
 Each synthetic query names two desirable attributes. Each candidate matches one of them.
 The first condition changes one priority word. The explicit-value control repeats the required
-value from the query. The per-case outputs retain both the first generated label and the
-unmodified A/B logit margin.
+value from the query. A choice is the more probable answer label, counting both ` A` and a bold
+`**A`. The order-balanced choice averages a listing's margin over both candidate orders.
+The per-case outputs also keep the first generated label.
 """),
         cell("code", steer_source),
         cell("code", """
@@ -204,7 +205,8 @@ display(HTML(
 The reference policy rejects listings that fail a mandatory check. For equally eligible
 listings, it resolves the first difference in an ordered list of optional checks.
 Compare how the model handles the rules and a verified checklist, then apply the mandatory
-filter to the rules-only choices.
+filter to the rules-only choices. The report scores the generated label, the label probability
+and an order-balanced choice.
 """),
         cell("code", compound_cell),
         cell("code", """

@@ -12,6 +12,8 @@ MODEL_REVISION = "a08cec3036ee1085a4863a0b730e5d3f1c2f8d04"
 STEERING_MODEL_ID = "Qwen/Qwen3-1.7B"
 MODEL_REVISIONS = {MODEL_ID: MODEL_REVISION, STEERING_MODEL_ID: "3f1b00af457d7003d437d3e65dbd0e2c0afb1415"}
 MAX_TOKENS = 384
+# Qwen3-1.7B usually opens its answer with " **", the start of a bold label, instead of " A" or " B".
+BOLD_OPENING = " **"
 BASELINE = ""
 ATTRIBUTES = (
     "Check product type, brand, model number, size, material and quantity. "
@@ -102,6 +104,15 @@ def token_section(text, start, end, spans):
     return "chat"
 
 
+def next_tokens(tokenizer, text, ids, pieces):
+    """The token that extends `ids` by each piece, or None when a piece needs more than one token."""
+    result = []
+    for piece in pieces:
+        encoded = tokenizer.encode(text + piece, add_special_tokens=False)
+        result.append(encoded[-1] if len(encoded) == len(ids) + 1 and encoded[:-1] == ids else None)
+    return result
+
+
 def encode_prompt(tokenizer, text, spans, limit):
     encoded = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)
     ids = encoded.input_ids
@@ -163,25 +174,38 @@ class Matcher:
             raise ValueError("Enter both catalog titles for a recommendation comparison.")
         text, spans = prompt_text(self.tokenizer, query, title, instruction, alternative, task=task)
         ids, tokens = encode_prompt(self.tokenizer, text, spans, MAX_TOKENS)
-        labels = []
-        for choice in (" A", " B"):
-            continuation = self.tokenizer.encode(text + choice, add_special_tokens=False)
-            if len(continuation) != len(ids) + 1 or continuation[:-1] != ids:
-                raise ValueError("The model tokenizer must encode each answer as a single continuation token.")
-            labels.append(continuation[-1])
+        labels = next_tokens(self.tokenizer, text, ids, (" A", " B"))
+        if None in labels:
+            raise ValueError("The model tokenizer must encode each answer as a single continuation token.")
         if labels[0] == labels[1]:
             raise ValueError("The answer tokens must be distinct.")
+        bold, = next_tokens(self.tokenizer, text, ids, (BOLD_OPENING,))
+        bold_labels = (next_tokens(self.tokenizer, text + BOLD_OPENING, ids + [bold], ("A", "B"))
+                       if bold is not None else [None])
+        bold = bold if None not in bold_labels else None
         inputs = torch.tensor([ids], device=self.device)
         started = perf_counter()
         with torch.inference_mode():
-            result = self.model(input_ids=inputs, use_cache=False, output_attentions=True, logits_to_keep=1)
+            result = self.model(input_ids=inputs, use_cache=bold is not None, output_attentions=True, logits_to_keep=1)
             logits = result.logits[0, -1].float()
             label_scores = logits[labels].cpu()
             margin = float(label_scores[0] - label_scores[1])
+            # The probability of each label in either format: " A", or " **" followed by "A".
+            log_probs = logits.log_softmax(-1)
+            plain = log_probs[labels]
+            both = plain
+            if bold is not None:
+                step = self.model(input_ids=torch.tensor([[bold]], device=self.device),
+                                  past_key_values=result.past_key_values, use_cache=False, logits_to_keep=1)
+                both = torch.logaddexp(plain, log_probs[bold] + step.logits[0, -1].float().log_softmax(-1)[bold_labels])
+            label_margin = float(both[0] - both[1])
             scores = {
                 "margin": margin, "score_a": float(label_scores.softmax(dim=0)[0]),
                 "choice": "A" if margin > 0 else "B",
                 "top_token": self.tokenizer.decode([int(logits.argmax())]),
+                "plain_label_mass": float(plain.exp().sum()), "label_mass": float(both.exp().sum()),
+                "label_margin": label_margin, "label_share_a": float(both.softmax(dim=0)[0]),
+                "label_choice": "A" if label_margin > 0 else "B",
             }
             weights = {
                 layer: (matrix[0] if full else matrix[0, :, -1]).to(device="cpu", dtype=torch.float32)

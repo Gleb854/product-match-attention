@@ -184,8 +184,17 @@ def gate_choice(choice, eligible):
     return choice if choice in eligible else None
 
 
+def balanced_choice(margins, target, allowed):
+    """Average the first listing's margin over both orders, so a fixed preference for slot A cancels."""
+    margin = (margins[0] - margins[1]) / 2
+    listing = 0 if margin > 0 else 1
+    gated = gate_choice(listing, allowed)
+    return {"margin": margin, "listing": listing, "correct": listing == target,
+            "violated_mandatory": listing not in allowed, "gated_listing": gated, "gated_correct": gated == target}
+
+
 def evaluate(matcher, challenge):
-    rows = []
+    rows, balanced = [], []
     for number, profile in enumerate(challenge.profiles):
         target, decisive, allowed = challenge.expected(profile)
         for order in ((0, 1), (1, 0)):
@@ -199,6 +208,7 @@ def evaluate(matcher, challenge):
                 label = generation["generated_choice"]
                 choice = order["AB".index(label)] if label else None
                 gated = gate_choice(choice, allowed)
+                scored = order["AB".index(trace.scores["label_choice"])]
                 weights = mean_decision_attention(trace)
                 groups = evidence_spans(trace, challenge, order)
                 field_mass = {field.name: sum(weights[index] for index in group)
@@ -210,23 +220,42 @@ def evaluate(matcher, challenge):
                     "chosen_listing": choice, "correct": choice == target,
                     "violated_mandatory": choice is not None and choice not in allowed,
                     "gated_listing": gated, "gated_correct": gated == target,
+                    "label_listing": scored, "label_correct": scored == target,
+                    "label_violated_mandatory": scored not in allowed,
+                    "label_gated_correct": gate_choice(scored, allowed) == target,
                     "field_mass": field_mass, "decisive_mass": decisive_mass,
                     "decisive_share": decisive_mass / total,
                 }
             rows.append({"profile": number, "order": order, "target": "AB"[order.index(target)],
                          "allowed": allowed, "decisive": challenge.fields[decisive].name, **conditions})
+        balanced.append({"profile": number, "target": target, "allowed": allowed, **{
+            name: balanced_choice([row[name]["label_margin"] for row in rows[-2:]], target, allowed)
+            for name in TREATMENTS}})
     return {"name": challenge.name, "product": challenge.product, "scenario": challenge.scenario,
             "query": challenge.query, "titles": challenge.titles, "checks": challenge.checks,
             "profiles": [{"rules": challenge.instruction(profile), "checklist": challenge.instruction(profile, True)}
-                         for profile in challenge.profiles], "runs": rows}
+                         for profile in challenge.profiles], "runs": rows, "balanced": balanced}
 
 
 def summarize(results, treatment):
     runs = [row[treatment] for case in results for row in case["runs"]]
+    balanced = [row[treatment] for case in results for row in case["balanced"]]
     both_orders = [all(row[treatment]["correct"] for row in case["runs"] if row["profile"] == profile)
                    for case in results for profile in range(2)]
     return {
         "decisions": len(runs), "correct": sum(row["correct"] for row in runs),
+        "generated_a": sum(row["generated_choice"] == "A" for row in runs),
+        "plain_label_mass": mean(row["plain_label_mass"] for row in runs),
+        "label_mass": mean(row["label_mass"] for row in runs),
+        "label_correct": sum(row["label_correct"] for row in runs),
+        "label_a": sum(row["label_choice"] == "A" for row in runs),
+        "label_violations": sum(row["label_violated_mandatory"] for row in runs),
+        "label_gated_correct": sum(row["label_gated_correct"] for row in runs),
+        "balanced_decisions": len(balanced), "balanced_correct": sum(row["correct"] for row in balanced),
+        "balanced_violations": sum(row["violated_mandatory"] for row in balanced),
+        "balanced_gated_correct": sum(row["gated_correct"] for row in balanced),
+        "balanced_same_listing": sum(case["balanced"][0][treatment]["listing"] == case["balanced"][1][treatment]["listing"]
+                                     for case in results),
         "violations": sum(row["violated_mandatory"] for row in runs),
         "gated_correct": sum(row["gated_correct"] for row in runs),
         "gated_overrides": sum(row["gated_listing"] != row["chosen_listing"] for row in runs),
@@ -271,6 +300,10 @@ def display_case(metrics):
     return max(profiles, key=priority)
 
 
+def percent_text(value):
+    return f"{value:.1%}" if value >= 0.001 else "under 0.1%"
+
+
 def render_report(metrics):
     rows = metrics["summary"]
     lines = [
@@ -280,18 +313,46 @@ def render_report(metrics):
         "Each pair has two policies with opposite reference winners. Both candidate orders are scored. "
         "[Protocol](../COMPOUND_PROTOCOL.md)",
         "",
-        "| Prompt | Correct decisions | Mandatory violations | Correct in both orders | Fully correct pairs | Unparsed |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "The table compares three readouts. The generated label is the first A or B in a greedy response. "
+        "The label probability adds ` A` to `**` followed by `A`, and the same for B, because the model usually "
+        "opens its answer in bold. The order-balanced choice averages a listing's margin over the two candidate "
+        "orders, which cancels a fixed preference for the first slot and leaves one decision per policy.",
+        "",
+        "| Prompt | Readout | Correct decisions | A choices | Mandatory violations | Correct with the mandatory filter |",
+        "| --- | --- | ---: | ---: | ---: | ---: |",
     ]
     for name in TREATMENTS:
         row = rows[name]
-        lines.append(f"| {name.title()} | {row['correct']}/{row['decisions']} | "
-                     f"{row['violations']}/{row['decisions']} | {row['both_orders']}/{row['decisions'] // 2} | "
-                     f"{row['fully_correct_pairs']}/{metrics['case_count']} | {row['unparsed']} |")
-    lines.extend(["", "| Challenge | Rules | Checklist |", "| --- | ---: | ---: |"])
+        total, half = row["decisions"], row["balanced_decisions"]
+        lines.extend([
+            f"| {name.title()} | Generated label | {row['correct']}/{total} | {row['generated_a']}/{total} | "
+            f"{row['violations']}/{total} | {row['gated_correct']}/{total} |",
+            f"| {name.title()} | Label probability | {row['label_correct']}/{total} | {row['label_a']}/{total} | "
+            f"{row['label_violations']}/{total} | {row['label_gated_correct']}/{total} |",
+            f"| {name.title()} | Order-balanced | {row['balanced_correct']}/{half} | | "
+            f"{row['balanced_violations']}/{half} | {row['balanced_gated_correct']}/{half} |",
+        ])
+    unparsed = sum(rows[name]["unparsed"] for name in TREATMENTS)
+    lines.extend([
+        "",
+        f"The reference winner is A in half of the decisions. Probability on ` A` and ` B` after the answer prefix "
+        f"averaged {percent_text(rows['rules']['plain_label_mass'])} with the rules prompt. Counting the bold form raised it "
+        f"to {rows['rules']['label_mass']:.1%}. "
+        + ("Every generated response opened with a label." if not unparsed
+           else f"{unparsed} generated responses had no label to parse."),
+        "",
+        f"The two policies in each pair have opposite reference winners. The order-balanced choice picked the same "
+        f"listing under both policies in {rows['rules']['balanced_same_listing']}/{metrics['case_count']} pairs with "
+        f"the rules and {rows['checklist']['balanced_same_listing']}/{metrics['case_count']} with the checklist.",
+        "",
+        "| Challenge | Rules, generated | Rules, order-balanced | Checklist, generated | Checklist, order-balanced |",
+        "| --- | ---: | ---: | ---: | ---: |",
+    ])
     for scenario, values in metrics["by_scenario"].items():
         a, b = (values[name] for name in TREATMENTS)
-        lines.append(f"| {scenario.capitalize()} | {a['correct']}/{a['decisions']} | {b['correct']}/{b['decisions']} |")
+        lines.append(f"| {scenario.capitalize()} | {a['correct']}/{a['decisions']} | "
+                     f"{a['balanced_correct']}/{a['balanced_decisions']} | {b['correct']}/{b['decisions']} | "
+                     f"{b['balanced_correct']}/{b['balanced_decisions']} |")
     mass = 100 * (rows["checklist"]["mean_decisive_mass"] - rows["rules"]["mean_decisive_mass"])
     share = 100 * (rows["checklist"]["mean_decisive_share"] - rows["rules"]["mean_decisive_share"])
     case, profile = display_case(metrics)
@@ -307,7 +368,9 @@ def render_report(metrics):
         f"The deterministic filter overrode **{rows['rules']['gated_overrides']}** generated choices. "
         f"The resulting pipeline made **{rows['rules']['gated_correct']}/{rows['rules']['decisions']}** correct "
         "decisions with zero mandatory violations. When two candidates passed all mandatory checks, "
-        "the filter left the model's choice in place.",
+        "the filter left the model's choice in place. "
+        f"Applied to the order-balanced choice, the same filter made "
+        f"**{rows['rules']['balanced_gated_correct']}/{rows['rules']['balanced_decisions']}** correct decisions.",
         "",
         "The explorer opens the travel laptop case. Switching the mandatory limit from weight to battery "
         "capacity changes which listing survives the filter. The score cards show the generated and filtered choices.",

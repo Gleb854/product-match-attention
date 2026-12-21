@@ -13,3 +13,11 @@ Can a one-word change in the priority instruction switch the chosen recommendati
 The larger model's unconstrained next token often introduces bold Markdown. Audit the label in the first six greedy output tokens and record parsing failures. Keep the original A/B margin and report both readouts. Apply the same audit to an explicit-value control that repeats the required value from the query and asks the model to pick the title containing it. This control uses the same fixtures and both orders. It tests a clearer, easier instruction on known examples.
 
 The explorer opens an explicit-value example that switched correctly in both orders, when available. Choose the qualifying fixture with the largest evidence-share shift in the original order. Keep the priority-word example directly below it in the preset menu.
+
+## Follow-up: answer readout and position bias
+
+A check of the saved runs found two problems. Qwen3-1.7B starts almost every answer with ` **`, the opening of a bold label, so the ` A` and ` B` tokens read after `Verdict:` held under 1% of its next-token probability. Qwen3-0.6B puts most of its probability on them. Both models also choose A far more often than B, whichever title is in that slot.
+
+- Read the answer in both formats. The probability of A is P(` A`) + P(` **`) × P(`A` after ` **`), and the same for B. The margin is the difference of their logarithms. Report the probability on the two labels under the old and the new readout. Keep the old margin in the saved results.
+- Balance the candidate order. Each fixture is scored in both orders, so average a listing's margin over the two orders, counting it as A in one and as B in the other. A constant preference for the A slot cancels in that average. The balanced choice is the same in both orders, so a correct balanced choice under both priorities is a robust switch.
+- For each model and policy, report the correct choices under the new readout, how often it picks A, and the correct balanced choices and switches. Fixtures, prompts, orders, attention measures and the generated-answer audit are unchanged. This rerun has no new decision threshold.

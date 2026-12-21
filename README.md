@@ -92,9 +92,11 @@ The benchmark rebuilds the report and metrics for the 3 development and 22 held-
 <summary>Earlier experiments</summary>
 
 - [Shopping-query ranking](results/RANKING.md) compares an everyday-work request with an instruction favoring higher RAM and resolution. With the repaired readout, the second instruction raised nDCG@10 from 0.691 to 0.721 and improved four of five orders. Run `python ranking.py --device cuda`.
-- [Single-attribute steering](results/STEERING.md) tests whether swapping the requested priority changes the choice in both candidate orders. Run `python steering.py --device cuda`.
-- [Eight-attribute challenge](results/COMPOUND.md) tests mandatory filters, unknown values and ordered preferences. Run `python compound.py --device cuda`.
+- [Single-attribute steering](results/STEERING.md) tests whether swapping the requested priority changes the choice between two titles. Both models answer A in most comparisons, whichever title is in that slot, so the report also averages each title's score over the two candidate orders. With that average, naming the required value picks the right title in 43 of 48 decisions on Qwen3-1.7B and 44 of 48 on Qwen3-0.6B. A one-word priority does not work. On Qwen3-1.7B it moves the decision toward the named attribute in 1 of 24 cases, although attention to that attribute's values rises in all 48 orders. Run `python steering.py --device cuda`.
+- [Eight-attribute challenge](results/COMPOUND.md) tests mandatory filters, unknown values and ordered preferences. Averaged over both candidate orders, Qwen3-1.7B picks the same listing under both policies of every pair, so half of its choices are right. A deterministic mandatory filter settles the pairs with a single qualifying listing. The ordered-preference pairs stay at chance. Run `python compound.py --device cuda`.
 - [WANDS exact-match pilot](results/REPORT.md) measures ranking and false matches on judged catalog titles. Run `python release.py --download --device cuda`. Published WANDS examples retain their source attribution and license. [Pinned WANDS dataset](https://github.com/wayfair/WANDS/tree/3b74dcf4ba29ab8ff3e6a50b5b09fc627cb882b5) · [WANDS license notice](licenses/WANDS-MIT.txt)
+
+The steering and eight-attribute reports count an answer label in either form, ` A` or a bold `**A`. Qwen3-1.7B almost always writes the bold one.
 
 [Notebook for the earlier experiments](notebooks/product_match_attention.ipynb)
 

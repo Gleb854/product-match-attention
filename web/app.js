@@ -181,19 +181,20 @@ function showScores(result) {
   }
   const cards = [["Before", result.before], ["After", result.after]].map(([label, side]) => {
     const score = side.scores;
-    const exact = score.choice === "A";
-    const choice = result.choice_task ? score.generated_choice : score.choice;
+    const exact = score.label_choice === "A";
+    const choice = result.choice_task ? score.generated_choice : score.label_choice;
     const card = make("article", undefined, "card score " + (choice === "A" ? "exact" : "other"));
     const number = make("div", undefined, "number");
-    number.append(make("b", signed(score.margin, 3)), make("small", "A − B logit margin"));
+    number.append(make("b", signed(score.label_margin, 3)), make("small", "A − B log-probability margin"));
     const labelText = result.choice_task
       ? (choice ? "Candidate " + choice : "No label parsed")
       : (exact ? "A · Exact match" : "B · Other match");
-    const detail = result.choice_task ? "Constrained choice " + score.choice : "A share " + pct(score.score_a);
+    const detail = result.choice_task ? "More probable label " + score.label_choice : "A share " + pct(score.label_share_a);
     card.append(
       make("h2", label),
       make("strong", labelText),
       make("small", detail),
+      make("small", pct(score.label_mass) + " of the next-token probability on A or B"),
       number,
     );
     if (score.gate_eligible !== undefined) {
