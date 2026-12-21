@@ -42,6 +42,8 @@
           <span id="candidate-count" class="hint">One candidate per line · 3–100 candidates</span>
           <button id="shuffle" class="secondary" type="button" disabled>Shuffle and run</button>
         </div>
+        <label id="fields-control">Rank by attention from these reference fields <input id="fields" type="text" maxlength="400" spellcheck="false" placeholder="RAM, Display · leave empty to use every field" aria-describedby="fields-hint"></label>
+        <span id="fields-hint" class="hint">The ranking averages the attention that these values on the reference card give each candidate, minus the same attention when the values are N/A.</span>
       </div>
       <div class="columns edits">
         <label>Before <textarea id="before" rows="2" maxlength="4000" placeholder="Optional instructions"></textarea></label>
@@ -61,12 +63,18 @@
             <h2 id="ranking-title">Candidate rankings</h2>
             <p class="subtitle" id="ranking-caption">Select a candidate to inspect its attention map.</p>
           </div>
+          <div class="form-selects">
+          <label class="compact" id="rank-by-control" hidden>Rank by <select id="rank-by">
+            <option value="attention">Reference attention</option>
+            <option value="logits">Answer logits</option>
+          </select></label>
           <label class="compact">Order by <select id="rank-sort">
             <option value="after">After rank</option>
             <option value="before">Before rank</option>
             <option value="gain">Largest rise</option>
             <option value="loss">Largest drop</option>
           </select></label>
+          </div>
         </div>
         <div class="ranking-scroll">
           <table>

@@ -10,7 +10,7 @@ const make = (tag, content, className) => {
 const pct = (weight) => (100 * weight).toFixed(2) + "%";
 const signed = (number, digits = 2) => (number > 0 ? "+" : "") + number.toFixed(digits);
 const pp = (weight) => signed(100 * weight) + " pp";
-const inputNames = ["query", "title", "alternative", "before", "after"];
+const inputNames = ["query", "title", "alternative", "before", "after", "fields"];
 let presets;
 let importedCases = [];
 let importing = false;
@@ -31,6 +31,8 @@ function updateFormat() {
   byId("list-input").hidden = !listMode;
   byId("query-label").textContent = format === "matching" ? "Reference product" : "Search query";
   byId("query").placeholder = format === "matching" ? "Laptop | RAM=32GB | Display=2560x1600" : "";
+  byId("fields-control").hidden = format !== "matching";
+  byId("fields-hint").hidden = format !== "matching";
   byId("title").required = !listMode;
   byId("candidate-list").required = listMode;
   const count = listEntries().length;
@@ -135,6 +137,24 @@ function loadExample(index) {
   status(example.label ? "WANDS judgment: " + example.label : "Example ready.");
 }
 
+function rankingLabel(result) {
+  return result.rank_by === "attention"
+    ? "Reference attention · " + result.score_fields.join(", ")
+    : "Answer logits · probability on valid IDs " + ["before", "after"].map((side) => pct(result[side].answer_mass)).join(" → ");
+}
+
+function selectedLabel() {
+  byId("section").querySelector('[value="selected"]').textContent =
+    current.reference && current.view_source !== "fields" ? "Reference and selected candidate" : "Selected candidate";
+}
+
+function setRanking(method) {
+  current.rank_by = method;
+  current.ranking = current.rankings[method];
+  current.ranking_summary = current.ranking_summaries?.[method];
+  current.view_source = method === "attention" ? "fields" : "verdict";
+}
+
 function showScores(result) {
   if (result.ranking) {
     const cards = ["before", "after"].map((side, index) => {
@@ -153,6 +173,7 @@ function showScores(result) {
       card.append(make("h2", (index ? "After" : "Before") + (result.reference ? " · best match" : " · top recommendation")),
         make("strong", top.title.split("|")[0].trim()), make("small", specs || detail));
       if (detail !== specs && specs) card.append(make("small", detail));
+      card.append(make("small", "Ranked by " + rankingLabel(result).replace(/^\w/, (c) => c.toLowerCase()), "rank-source"));
       return card;
     });
     byId("scores").replaceChildren(...cards);
@@ -199,7 +220,9 @@ function drawRanking() {
     return item.after_rank;
   };
   const sorted = [...values].sort((a, b) => orderValue(a) - orderValue(b) || a.after_rank - b.after_rank);
-  byId("ranking-caption").textContent = values.length + " candidates in one prompt. Select a row to inspect attention.";
+  byId("ranking-caption").textContent = values.length + " candidates in one prompt. Ranked by " +
+    (current.rank_by === "attention" ? "attention from the reference's " + current.score_fields.join(", ") + " values"
+      : "the logits of the candidate IDs") + ". Select a row to inspect attention.";
   const rows = sorted.map((item) => {
     const row = make("tr");
     const title = make("td");
@@ -259,14 +282,18 @@ function drawStrips(view) {
   const filter = byId("section").value;
   const isEvidence = filter.startsWith("evidence");
   const candidateSection = rankFocus ? "candidate-" + rankFocus.index : null;
-  const selectedCandidate = ({section}) => section === candidateSection || (current.reference && section === "query");
+  const showReference = current.reference && current.view_source !== "fields";
+  const selectedCandidate = ({section}) => section === candidateSection || (showReference && section === "query");
   const matches = ({section}) => filter === "all" || filter === section ||
     (filter === "selected" && selectedCandidate({section})) ||
     (filter === "product" && (["query", "title", "alternative"].includes(section) || section.startsWith("candidate-")));
+  const origin = current.view_source === "fields"
+    ? "Attention from the reference's " + current.score_fields.join(", ") + " values"
+    : "Verdict attention";
   byId("attention-scope").textContent = rankFocus && (filter === "selected" || isEvidence)
-    ? "Verdict attention on " + (current.reference ? "the reference and " : "")
+    ? origin + " on " + (showReference ? "the reference and " : "")
       + rankFocus.code + " · " + rankFocus.title.split("|")[0].trim()
-    : (current.ranking ? "Weights from the list verdict position to the prompt."
+    : (current.ranking ? origin + " across the prompt."
       : "Weights from the selected source position to the prompt.");
   const lists = Object.fromEntries(["before", "after", "delta"].map((key) => [key, view[key].filter(matches)]));
   if (isEvidence && activeEvidence) {
@@ -368,7 +395,8 @@ function paint(result) {
   byId("mass").replaceChildren(list);
   byId("feature-summary").hidden = !activeEvidence;
   byId("feature-scope").textContent = current.reference
-    ? "Share within the marked values on the reference and candidate cards."
+    ? (current.view_source === "fields" ? "Share within the marked values on the candidate cards."
+      : "Share within the marked values on the reference and candidate cards.")
     : (current.ranking ? "Share within the marked values across the catalog." : "Share within the marked candidate values.");
   if (activeEvidence) {
     const shares = make("dl");
@@ -419,7 +447,8 @@ async function updateView() {
       comparison: current.comparison,
       layer: byId("layer").value === "mean" ? null : Number(byId("layer").value),
       head: head === "mean" ? null : Number(head),
-      anchor: source === "verdict" ? null : current.sources[Number(source)].pair,
+      anchor: source === "verdict" || current.ranking ? null : current.sources[Number(source)].pair,
+      source: current.view_source || "verdict",
       granularity: byId("granularity").value,
     });
     if (run === version) paint(result);
@@ -444,13 +473,17 @@ async function compare(event) {
   const rankingMode = format !== "pair";
   try {
     const result = await request("/api/compare", rankingMode
-      ? {query: inputs.query, before: inputs.before, after: inputs.after, candidates: listEntries(), reference: format === "matching"}
+      ? {query: inputs.query, before: inputs.before, after: inputs.after, candidates: listEntries(),
+         reference: format === "matching", fields: format === "matching" ? inputs.fields : ""}
       : {...inputs, mode: example?.mode});
     if (run !== version) return;
     current = result;
+    if (current.rankings) setRanking(current.rank_by);
     const {before, after, layers, sources, head_count: heads} = current;
     rankFocus = current.ranking?.[0] ?? null;
     byId("rank-focus-control").hidden = !rankingMode;
+    byId("rank-by-control").hidden = !current.rankings?.attention;
+    if (current.rankings) byId("rank-by").value = current.rank_by;
     if (rankingMode) {
       fillOptions(byId("rank-focus"), current.ranking.map((item) =>
         [item.index, item.code + " · " + item.title.split("|")[0].trim()]));
@@ -471,7 +504,7 @@ async function compare(event) {
     }
     byId("section").querySelector('[value="evidence"]').hidden = !current.evidence;
     byId("section").querySelector('[value="selected"]').hidden = !rankingMode;
-    byId("section").querySelector('[value="selected"]').textContent = current.reference ? "Reference and selected candidate" : "Selected candidate";
+    selectedLabel();
     byId("section").querySelector('[value="query"]').textContent = current.reference ? "Reference product" : "Search query";
     byId("section").querySelector('[value="title"]').hidden = rankingMode;
     byId("section").querySelector('[value="alternative"]').hidden = !current.choice_task;
@@ -513,6 +546,18 @@ byId("candidate-list").addEventListener("input", () => {
   status("Candidate list edited. Run the comparison to update the results.");
 });
 byId("rank-sort").addEventListener("change", () => { if (current?.ranking) drawRanking(); });
+byId("rank-by").addEventListener("change", async (event) => {
+  if (!current?.rankings?.[event.target.value]) return;
+  setRanking(event.target.value);
+  rankFocus = current.ranking.find((item) => item.index === rankFocus?.index) ?? current.ranking[0];
+  fillOptions(byId("rank-focus"), current.ranking.map((item) =>
+    [item.index, item.code + " · " + item.title.split("|")[0].trim()]));
+  byId("rank-focus").value = rankFocus.index;
+  selectedLabel();
+  showScores(current);
+  drawRanking();
+  await updateView();
+});
 byId("rank-focus").addEventListener("change", (event) => {
   if (!current?.ranking) return;
   const item = current.ranking.find((entry) => entry.index === Number(event.target.value));

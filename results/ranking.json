@@ -15,947 +15,955 @@
     {
       "order": 1,
       "before": {
-        "ndcg_at_10": 0.6286946907349705,
-        "mean_top10_ram_gb": 31.2,
-        "mean_top10_screen_mp": 4.27008,
+        "ndcg_at_10": 0.6412654752537096,
+        "mean_top10_ram_gb": 44,
+        "mean_top10_screen_mp": 3.44576,
         "field_mass": {
-          "ram": 0.0020147736612443623,
-          "display": 0.008634132760619195,
-          "ssd": 0.003073354641401238,
-          "weight": 0.00889895268642249,
-          "battery": 0.0032064811878171895
+          "ram": 0.003535851693868608,
+          "display": 0.01267347401585539,
+          "ssd": 0.004975878785899113,
+          "weight": 0.013204897718878783,
+          "battery": 0.006119324843893992
         },
-        "focus_mass": 0.010648906421863558,
-        "focus_share": 0.41230572250565994,
+        "focus_mass": 0.016209325709724,
+        "focus_share": 0.40013712576970384,
         "winner": {
-          "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
-          "name": "Arden 14 360",
+          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
+          "name": "Arden 14 887",
           "ram_gb": 64,
-          "resolution": "2560×1440",
-          "screen_mp": 3.6864,
-          "gain": 6
+          "resolution": "1920×1080",
+          "screen_mp": 2.0736,
+          "gain": 4
         },
         "top10": [
-          "Arden 14 360",
-          "Arden 14 425",
           "Arden 14 887",
-          "Arden 14 730",
-          "Arden 14 772",
+          "Arden 14 360",
+          "Arden 14 164",
+          "Arden 14 124",
+          "Arden 14 243",
+          "Arden 14 377",
+          "Arden 14 425",
           "Arden 14 722",
-          "Arden 14 900",
           "Arden 14 672",
-          "Arden 14 786",
-          "Arden 14 458"
+          "Arden 14 900"
         ],
-        "tokens": 2678
+        "answer_mass": 0.9999746680259705,
+        "position_rho": 0.6069147659063625,
+        "tokens": 2679
       },
       "after": {
-        "ndcg_at_10": 0.62950175141036,
-        "mean_top10_ram_gb": 31.2,
-        "mean_top10_screen_mp": 4.27008,
+        "ndcg_at_10": 0.717861088437249,
+        "mean_top10_ram_gb": 44,
+        "mean_top10_screen_mp": 3.8092799999999998,
         "field_mass": {
-          "ram": 0.002071643603130724,
-          "display": 0.00686566531447852,
-          "ssd": 0.0025542485157075134,
-          "weight": 0.009521855978618987,
-          "battery": 0.002938218555527783
+          "ram": 0.004161615054272261,
+          "display": 0.011721954356517017,
+          "ssd": 0.003888806054192173,
+          "weight": 0.013530110125884676,
+          "battery": 0.005244681274689356
         },
-        "focus_mass": 0.008937308917609244,
-        "focus_share": 0.3731398732975648,
+        "focus_mass": 0.015883569410789278,
+        "focus_share": 0.412055429811168,
         "winner": {
-          "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
-          "name": "Arden 14 360",
+          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
+          "name": "Arden 14 887",
           "ram_gb": 64,
-          "resolution": "2560×1440",
-          "screen_mp": 3.6864,
-          "gain": 6
+          "resolution": "1920×1080",
+          "screen_mp": 2.0736,
+          "gain": 4
         },
         "top10": [
-          "Arden 14 360",
           "Arden 14 887",
-          "Arden 14 425",
-          "Arden 14 730",
-          "Arden 14 722",
           "Arden 14 672",
-          "Arden 14 786",
-          "Arden 14 900",
-          "Arden 14 772",
-          "Arden 14 458"
+          "Arden 14 164",
+          "Arden 14 124",
+          "Arden 14 360",
+          "Arden 14 992",
+          "Arden 14 722",
+          "Arden 14 404",
+          "Arden 14 377",
+          "Arden 14 290"
         ],
-        "tokens": 2681
+        "answer_mass": 0.9999961853027344,
+        "position_rho": 0.6405282112845138,
+        "tokens": 2682
       },
       "ranks": [
         {
-          "index": 12,
-          "code": "AM",
-          "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
+          "index": 0,
+          "code": "AA",
+          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
           "before_rank": 1,
           "after_rank": 1,
           "change": 0
         },
         {
-          "index": 0,
-          "code": "AA",
-          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
-          "before_rank": 3,
+          "index": 22,
+          "code": "AW",
+          "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
+          "before_rank": 9,
           "after_rank": 2,
-          "change": 1
+          "change": 7
         },
         {
-          "index": 2,
-          "code": "AC",
-          "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
-          "before_rank": 2,
+          "index": 23,
+          "code": "AX",
+          "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
+          "before_rank": 3,
           "after_rank": 3,
-          "change": -1
+          "change": 0
         },
         {
-          "index": 6,
-          "code": "AG",
-          "title": "Arden 14 730 | RAM=8GB | Display=1920x1200 | SSD=512GB | Weight=1.43kg | Battery=64Wh",
+          "index": 26,
+          "code": "BA",
+          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
           "before_rank": 4,
           "after_rank": 4,
           "change": 0
         },
         {
+          "index": 12,
+          "code": "AM",
+          "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
+          "before_rank": 2,
+          "after_rank": 5,
+          "change": -3
+        },
+        {
+          "index": 5,
+          "code": "AF",
+          "title": "Arden 14 992 | RAM=32GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=64Wh",
+          "before_rank": 12,
+          "after_rank": 6,
+          "change": 6
+        },
+        {
           "index": 17,
           "code": "AR",
           "title": "Arden 14 722 | RAM=8GB | Display=2560x1440 | SSD=512GB | Weight=1.34kg | Battery=60Wh",
-          "before_rank": 6,
-          "after_rank": 5,
+          "before_rank": 8,
+          "after_rank": 7,
           "change": 1
         },
         {
-          "index": 22,
-          "code": "AW",
-          "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
-          "before_rank": 8,
-          "after_rank": 6,
-          "change": 2
-        },
-        {
-          "index": 11,
-          "code": "AL",
-          "title": "Arden 14 786 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.25kg | Battery=56Wh",
-          "before_rank": 9,
-          "after_rank": 7,
-          "change": 2
-        },
-        {
-          "index": 3,
-          "code": "AD",
-          "title": "Arden 14 900 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 7,
+          "index": 20,
+          "code": "AU",
+          "title": "Arden 14 404 | RAM=24GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
+          "before_rank": 13,
           "after_rank": 8,
-          "change": -1
+          "change": 5
         },
         {
-          "index": 8,
-          "code": "AI",
-          "title": "Arden 14 772 | RAM=8GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=64Wh",
-          "before_rank": 5,
+          "index": 1,
+          "code": "AB",
+          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 6,
           "after_rank": 9,
-          "change": -4
+          "change": -3
         },
         {
-          "index": 4,
-          "code": "AE",
-          "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 10,
+          "index": 7,
+          "code": "AH",
+          "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
+          "before_rank": 21,
           "after_rank": 10,
-          "change": 0
+          "change": 11
+        },
+        {
+          "index": 13,
+          "code": "AN",
+          "title": "Arden 14 243 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.29kg | Battery=52Wh",
+          "before_rank": 5,
+          "after_rank": 11,
+          "change": -6
         },
         {
           "index": 21,
           "code": "AV",
           "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
           "before_rank": 11,
-          "after_rank": 11,
-          "change": 0
-        },
-        {
-          "index": 5,
-          "code": "AF",
-          "title": "Arden 14 992 | RAM=32GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=64Wh",
-          "before_rank": 16,
           "after_rank": 12,
-          "change": 4
+          "change": -1
         },
         {
-          "index": 10,
-          "code": "AK",
-          "title": "Arden 14 946 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.28kg | Battery=52Wh",
-          "before_rank": 12,
+          "index": 2,
+          "code": "AC",
+          "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
+          "before_rank": 7,
           "after_rank": 13,
-          "change": -1
+          "change": -6
         },
         {
-          "index": 23,
-          "code": "AX",
-          "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
-          "before_rank": 13,
+          "index": 3,
+          "code": "AD",
+          "title": "Arden 14 900 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 10,
           "after_rank": 14,
-          "change": -1
+          "change": -4
         },
         {
-          "index": 16,
-          "code": "AQ",
-          "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
-          "before_rank": 14,
+          "index": 48,
+          "code": "BX",
+          "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
+          "before_rank": 20,
           "after_rank": 15,
-          "change": -1
-        },
-        {
-          "index": 24,
-          "code": "AZ",
-          "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
-          "before_rank": 21,
-          "after_rank": 16,
           "change": 5
         },
         {
-          "index": 7,
-          "code": "AH",
-          "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
-          "before_rank": 20,
-          "after_rank": 17,
-          "change": 3
+          "index": 18,
+          "code": "AS",
+          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
+          "before_rank": 22,
+          "after_rank": 16,
+          "change": 6
         },
         {
-          "index": 20,
-          "code": "AU",
-          "title": "Arden 14 404 | RAM=24GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
-          "before_rank": 15,
-          "after_rank": 18,
+          "index": 24,
+          "code": "AY",
+          "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
+          "before_rank": 14,
+          "after_rank": 17,
           "change": -3
+        },
+        {
+          "index": 6,
+          "code": "AG",
+          "title": "Arden 14 730 | RAM=8GB | Display=1920x1200 | SSD=512GB | Weight=1.43kg | Battery=64Wh",
+          "before_rank": 16,
+          "after_rank": 18,
+          "change": -2
+        },
+        {
+          "index": 25,
+          "code": "AZ",
+          "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
+          "before_rank": 24,
+          "after_rank": 19,
+          "change": 5
         },
         {
           "index": 14,
           "code": "AO",
           "title": "Arden 14 660 | RAM=16GB | Display=1920x1080 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
           "before_rank": 17,
-          "after_rank": 19,
-          "change": -2
+          "after_rank": 20,
+          "change": -3
+        },
+        {
+          "index": 10,
+          "code": "AK",
+          "title": "Arden 14 946 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.28kg | Battery=52Wh",
+          "before_rank": 25,
+          "after_rank": 21,
+          "change": 4
         },
         {
           "index": 15,
           "code": "AP",
           "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
           "before_rank": 18,
-          "after_rank": 20,
-          "change": -2
+          "after_rank": 22,
+          "change": -4
         },
         {
-          "index": 49,
-          "code": "CA",
-          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
-          "before_rank": 19,
-          "after_rank": 21,
-          "change": -2
+          "index": 4,
+          "code": "AE",
+          "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
+          "before_rank": 30,
+          "after_rank": 23,
+          "change": 7
         },
         {
           "index": 19,
           "code": "AT",
           "title": "Arden 14 603 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.44kg | Battery=52Wh",
-          "before_rank": 26,
-          "after_rank": 22,
-          "change": 4
-        },
-        {
-          "index": 1,
-          "code": "AB",
-          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 22,
-          "after_rank": 23,
-          "change": -1
-        },
-        {
-          "index": 13,
-          "code": "AN",
-          "title": "Arden 14 243 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.29kg | Battery=52Wh",
-          "before_rank": 23,
+          "before_rank": 31,
           "after_rank": 24,
-          "change": -1
-        },
-        {
-          "index": 18,
-          "code": "AS",
-          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
-          "before_rank": 24,
-          "after_rank": 25,
-          "change": -1
+          "change": 7
         },
         {
           "index": 9,
           "code": "AJ",
           "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
-          "before_rank": 25,
-          "after_rank": 26,
-          "change": -1
-        },
-        {
-          "index": 37,
-          "code": "BM",
-          "title": "Arden 14 646 | RAM=32GB | Display=3840x2160 | SSD=1024GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 27,
-          "after_rank": 27,
-          "change": 0
-        },
-        {
-          "index": 29,
-          "code": "BE",
-          "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
-          "before_rank": 29,
-          "after_rank": 28,
+          "before_rank": 26,
+          "after_rank": 25,
           "change": 1
-        },
-        {
-          "index": 36,
-          "code": "BL",
-          "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
-          "before_rank": 31,
-          "after_rank": 29,
-          "change": 2
-        },
-        {
-          "index": 27,
-          "code": "BC",
-          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
-          "before_rank": 28,
-          "after_rank": 30,
-          "change": -2
-        },
-        {
-          "index": 25,
-          "code": "BA",
-          "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
-          "before_rank": 30,
-          "after_rank": 31,
-          "change": -1
-        },
-        {
-          "index": 41,
-          "code": "BR",
-          "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 33,
-          "after_rank": 32,
-          "change": 1
-        },
-        {
-          "index": 33,
-          "code": "BI",
-          "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
-          "before_rank": 32,
-          "after_rank": 33,
-          "change": -1
-        },
-        {
-          "index": 48,
-          "code": "BY",
-          "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
-          "before_rank": 36,
-          "after_rank": 34,
-          "change": 2
-        },
-        {
-          "index": 47,
-          "code": "BX",
-          "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
-          "before_rank": 34,
-          "after_rank": 35,
-          "change": -1
-        },
-        {
-          "index": 26,
-          "code": "BB",
-          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
-          "before_rank": 37,
-          "after_rank": 36,
-          "change": 1
-        },
-        {
-          "index": 28,
-          "code": "BD",
-          "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
-          "before_rank": 35,
-          "after_rank": 37,
-          "change": -2
-        },
-        {
-          "index": 35,
-          "code": "BK",
-          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
-          "before_rank": 38,
-          "after_rank": 38,
-          "change": 0
-        },
-        {
-          "index": 39,
-          "code": "BO",
-          "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
-          "before_rank": 40,
-          "after_rank": 39,
-          "change": 1
-        },
-        {
-          "index": 44,
-          "code": "BU",
-          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
-          "before_rank": 39,
-          "after_rank": 40,
-          "change": -1
-        },
-        {
-          "index": 32,
-          "code": "BH",
-          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
-          "before_rank": 41,
-          "after_rank": 41,
-          "change": 0
         },
         {
           "index": 45,
-          "code": "BV",
+          "code": "BU",
           "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 42,
-          "after_rank": 42,
-          "change": 0
+          "before_rank": 23,
+          "after_rank": 26,
+          "change": -3
         },
         {
-          "index": 30,
-          "code": "BF",
-          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
-          "before_rank": 43,
-          "after_rank": 43,
-          "change": 0
+          "index": 16,
+          "code": "AQ",
+          "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
+          "before_rank": 32,
+          "after_rank": 27,
+          "change": 5
+        },
+        {
+          "index": 27,
+          "code": "BB",
+          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
+          "before_rank": 19,
+          "after_rank": 28,
+          "change": -9
+        },
+        {
+          "index": 47,
+          "code": "BW",
+          "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
+          "before_rank": 46,
+          "after_rank": 29,
+          "change": 17
+        },
+        {
+          "index": 8,
+          "code": "AI",
+          "title": "Arden 14 772 | RAM=8GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=64Wh",
+          "before_rank": 29,
+          "after_rank": 30,
+          "change": -1
+        },
+        {
+          "index": 11,
+          "code": "AL",
+          "title": "Arden 14 786 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.25kg | Battery=56Wh",
+          "before_rank": 28,
+          "after_rank": 31,
+          "change": -3
         },
         {
           "index": 31,
-          "code": "BG",
+          "code": "BF",
           "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 44,
-          "after_rank": 44,
+          "before_rank": 40,
+          "after_rank": 32,
+          "change": 8
+        },
+        {
+          "index": 28,
+          "code": "BC",
+          "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
+          "before_rank": 27,
+          "after_rank": 33,
+          "change": -6
+        },
+        {
+          "index": 38,
+          "code": "BM",
+          "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
+          "before_rank": 15,
+          "after_rank": 34,
+          "change": -19
+        },
+        {
+          "index": 30,
+          "code": "BE",
+          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
+          "before_rank": 35,
+          "after_rank": 35,
           "change": 0
         },
         {
+          "index": 49,
+          "code": "BY",
+          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
+          "before_rank": 36,
+          "after_rank": 36,
+          "change": 0
+        },
+        {
+          "index": 36,
+          "code": "BK",
+          "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
+          "before_rank": 34,
+          "after_rank": 37,
+          "change": -3
+        },
+        {
+          "index": 33,
+          "code": "BH",
+          "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
+          "before_rank": 41,
+          "after_rank": 38,
+          "change": 3
+        },
+        {
+          "index": 42,
+          "code": "BR",
+          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
+          "before_rank": 33,
+          "after_rank": 39,
+          "change": -6
+        },
+        {
           "index": 46,
-          "code": "BW",
+          "code": "BV",
           "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
+          "before_rank": 38,
+          "after_rank": 40,
+          "change": -2
+        },
+        {
+          "index": 29,
+          "code": "BD",
+          "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 37,
+          "after_rank": 41,
+          "change": -4
+        },
+        {
+          "index": 44,
+          "code": "BT",
+          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
           "before_rank": 45,
+          "after_rank": 42,
+          "change": 3
+        },
+        {
+          "index": 35,
+          "code": "BJ",
+          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
+          "before_rank": 39,
+          "after_rank": 43,
+          "change": -4
+        },
+        {
+          "index": 32,
+          "code": "BG",
+          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
+          "before_rank": 48,
+          "after_rank": 44,
+          "change": 4
+        },
+        {
+          "index": 43,
+          "code": "BS",
+          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 47,
           "after_rank": 45,
+          "change": 2
+        },
+        {
+          "index": 40,
+          "code": "BO",
+          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 42,
+          "after_rank": 46,
+          "change": -4
+        },
+        {
+          "index": 41,
+          "code": "BP",
+          "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
+          "before_rank": 43,
+          "after_rank": 47,
+          "change": -4
+        },
+        {
+          "index": 37,
+          "code": "BL",
+          "title": "Arden 14 646 | RAM=32GB | Display=3840x2160 | SSD=1024GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 44,
+          "after_rank": 48,
+          "change": -4
+        },
+        {
+          "index": 39,
+          "code": "BN",
+          "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
+          "before_rank": 49,
+          "after_rank": 49,
           "change": 0
         },
         {
           "index": 34,
-          "code": "BJ",
+          "code": "BI",
           "title": "Arden 14 107 | RAM=16GB | Display=1920x1080 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 46,
-          "after_rank": 46,
-          "change": 0
-        },
-        {
-          "index": 42,
-          "code": "BS",
-          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
-          "before_rank": 47,
-          "after_rank": 47,
-          "change": 0
-        },
-        {
-          "index": 40,
-          "code": "BP",
-          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 48,
-          "after_rank": 48,
-          "change": 0
-        },
-        {
-          "index": 43,
-          "code": "BT",
-          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
           "before_rank": 50,
-          "after_rank": 49,
-          "change": 1
-        },
-        {
-          "index": 38,
-          "code": "BN",
-          "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
-          "before_rank": 49,
           "after_rank": 50,
-          "change": -1
+          "change": 0
         }
       ]
     },
     {
       "order": 2,
       "before": {
-        "ndcg_at_10": 0.599022056450047,
-        "mean_top10_ram_gb": 32,
-        "mean_top10_screen_mp": 3.39456,
+        "ndcg_at_10": 0.6121972973653917,
+        "mean_top10_ram_gb": 40,
+        "mean_top10_screen_mp": 3.3535999999999997,
         "field_mass": {
-          "ram": 0.0017688784253095946,
-          "display": 0.00954161980638446,
-          "ssd": 0.002547569581906828,
-          "weight": 0.00846172589535854,
-          "battery": 0.003879680453223955
+          "ram": 0.003313729262117704,
+          "display": 0.012996796642937625,
+          "ssd": 0.004504242297343808,
+          "weight": 0.012531001996649138,
+          "battery": 0.008901632577362761
         },
-        "focus_mass": 0.011310498231694055,
-        "focus_share": 0.4317070702136365,
+        "focus_mass": 0.01631052590505533,
+        "focus_share": 0.3860716833026801,
         "winner": {
-          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
-          "name": "Arden 14 124",
+          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
+          "name": "Arden 14 659",
           "ram_gb": 64,
-          "resolution": "2560×1600",
-          "screen_mp": 4.096,
-          "gain": 7
-        },
-        "top10": [
-          "Arden 14 124",
-          "Arden 14 887",
-          "Arden 14 620",
-          "Arden 14 730",
-          "Arden 14 603",
-          "Arden 14 113",
-          "Arden 14 101",
-          "Arden 14 458",
-          "Arden 14 651",
-          "Arden 14 100"
-        ],
-        "tokens": 2678
-      },
-      "after": {
-        "ndcg_at_10": 0.5423275712558535,
-        "mean_top10_ram_gb": 28.8,
-        "mean_top10_screen_mp": 3.39456,
-        "field_mass": {
-          "ram": 0.002043068997181763,
-          "display": 0.010021034305168541,
-          "ssd": 0.002445489455681127,
-          "weight": 0.009332721932196364,
-          "battery": 0.0035071277434326475
-        },
-        "focus_mass": 0.012064103302350304,
-        "focus_share": 0.44110966180072314,
-        "winner": {
-          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "name": "Arden 14 620",
-          "ram_gb": 32,
           "resolution": "1920×1200",
           "screen_mp": 2.304,
-          "gain": 4
+          "gain": 5
         },
         "top10": [
+          "Arden 14 659",
           "Arden 14 620",
-          "Arden 14 124",
-          "Arden 14 887",
+          "Arden 14 946",
+          "Arden 14 425",
           "Arden 14 651",
-          "Arden 14 730",
           "Arden 14 113",
-          "Arden 14 101",
-          "Arden 14 458",
-          "Arden 14 603",
-          "Arden 14 425"
+          "Arden 14 100",
+          "Arden 14 660",
+          "Arden 14 562",
+          "Arden 14 360"
         ],
-        "tokens": 2681
+        "answer_mass": 0.9998869299888611,
+        "position_rho": 0.7145738295318127,
+        "tokens": 2679
+      },
+      "after": {
+        "ndcg_at_10": 0.6427522190524724,
+        "mean_top10_ram_gb": 37.6,
+        "mean_top10_screen_mp": 3.9756799999999997,
+        "field_mass": {
+          "ram": 0.0048113914317582385,
+          "display": 0.01285791642408185,
+          "ssd": 0.0036488329855046686,
+          "weight": 0.013453629571813508,
+          "battery": 0.007146013675992435
+        },
+        "focus_mass": 0.01766930785584009,
+        "focus_share": 0.4215229464005307,
+        "winner": {
+          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
+          "name": "Arden 14 659",
+          "ram_gb": 64,
+          "resolution": "1920×1200",
+          "screen_mp": 2.304,
+          "gain": 5
+        },
+        "top10": [
+          "Arden 14 659",
+          "Arden 14 620",
+          "Arden 14 113",
+          "Arden 14 360",
+          "Arden 14 562",
+          "Arden 14 811",
+          "Arden 14 651",
+          "Arden 14 124",
+          "Arden 14 404",
+          "Arden 14 871"
+        ],
+        "answer_mass": 0.9999998807907104,
+        "position_rho": 0.6894117647058824,
+        "tokens": 2682
       },
       "ranks": [
+        {
+          "index": 18,
+          "code": "AS",
+          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
+          "before_rank": 1,
+          "after_rank": 1,
+          "change": 0
+        },
         {
           "index": 0,
           "code": "AA",
           "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 3,
-          "after_rank": 1,
-          "change": 2
-        },
-        {
-          "index": 2,
-          "code": "AC",
-          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
-          "before_rank": 1,
-          "after_rank": 2,
-          "change": -1
-        },
-        {
-          "index": 6,
-          "code": "AG",
-          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
           "before_rank": 2,
-          "after_rank": 3,
-          "change": -1
-        },
-        {
-          "index": 17,
-          "code": "AR",
-          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
-          "before_rank": 9,
-          "after_rank": 4,
-          "change": 5
-        },
-        {
-          "index": 12,
-          "code": "AM",
-          "title": "Arden 14 730 | RAM=8GB | Display=1920x1200 | SSD=512GB | Weight=1.43kg | Battery=64Wh",
-          "before_rank": 4,
-          "after_rank": 5,
-          "change": -1
+          "after_rank": 2,
+          "change": 0
         },
         {
           "index": 22,
           "code": "AW",
           "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
           "before_rank": 6,
-          "after_rank": 6,
-          "change": 0
+          "after_rank": 3,
+          "change": 3
         },
         {
-          "index": 3,
-          "code": "AD",
-          "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 7,
-          "after_rank": 7,
-          "change": 0
-        },
-        {
-          "index": 4,
-          "code": "AE",
-          "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 8,
-          "after_rank": 8,
-          "change": 0
-        },
-        {
-          "index": 8,
-          "code": "AI",
-          "title": "Arden 14 603 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.44kg | Battery=52Wh",
-          "before_rank": 5,
-          "after_rank": 9,
-          "change": -4
-        },
-        {
-          "index": 10,
-          "code": "AK",
-          "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
-          "before_rank": 11,
-          "after_rank": 10,
-          "change": 1
-        },
-        {
-          "index": 16,
-          "code": "AQ",
-          "title": "Arden 14 660 | RAM=16GB | Display=1920x1080 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 12,
-          "after_rank": 11,
-          "change": 1
-        },
-        {
-          "index": 7,
-          "code": "AH",
-          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
+          "index": 23,
+          "code": "AX",
+          "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
           "before_rank": 10,
-          "after_rank": 12,
-          "change": -2
-        },
-        {
-          "index": 11,
-          "code": "AL",
-          "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
-          "before_rank": 13,
-          "after_rank": 13,
-          "change": 0
+          "after_rank": 4,
+          "change": 6
         },
         {
           "index": 21,
           "code": "AV",
           "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
-          "before_rank": 14,
-          "after_rank": 14,
-          "change": 0
+          "before_rank": 9,
+          "after_rank": 5,
+          "change": 4
+        },
+        {
+          "index": 13,
+          "code": "AN",
+          "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
+          "before_rank": 12,
+          "after_rank": 6,
+          "change": 6
+        },
+        {
+          "index": 17,
+          "code": "AR",
+          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 5,
+          "after_rank": 7,
+          "change": -2
+        },
+        {
+          "index": 2,
+          "code": "AC",
+          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
+          "before_rank": 18,
+          "after_rank": 8,
+          "change": 10
         },
         {
           "index": 5,
           "code": "AF",
           "title": "Arden 14 404 | RAM=24GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
           "before_rank": 16,
-          "after_rank": 15,
-          "change": 1
-        },
-        {
-          "index": 23,
-          "code": "AX",
-          "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
-          "before_rank": 19,
-          "after_rank": 16,
-          "change": 3
-        },
-        {
-          "index": 15,
-          "code": "AP",
-          "title": "Arden 14 722 | RAM=8GB | Display=2560x1440 | SSD=512GB | Weight=1.34kg | Battery=60Wh",
-          "before_rank": 15,
-          "after_rank": 17,
-          "change": -2
-        },
-        {
-          "index": 18,
-          "code": "AS",
-          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
-          "before_rank": 23,
-          "after_rank": 18,
-          "change": 5
-        },
-        {
-          "index": 14,
-          "code": "AO",
-          "title": "Arden 14 772 | RAM=8GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=64Wh",
-          "before_rank": 17,
-          "after_rank": 19,
-          "change": -2
-        },
-        {
-          "index": 20,
-          "code": "AU",
-          "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
-          "before_rank": 18,
-          "after_rank": 20,
-          "change": -2
+          "after_rank": 9,
+          "change": 7
         },
         {
           "index": 24,
-          "code": "AZ",
+          "code": "AY",
           "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
-          "before_rank": 24,
-          "after_rank": 21,
+          "before_rank": 13,
+          "after_rank": 10,
           "change": 3
         },
         {
           "index": 19,
           "code": "AT",
           "title": "Arden 14 900 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 26,
-          "after_rank": 22,
-          "change": 4
+          "before_rank": 22,
+          "after_rank": 11,
+          "change": 11
+        },
+        {
+          "index": 6,
+          "code": "AG",
+          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
+          "before_rank": 15,
+          "after_rank": 12,
+          "change": 3
+        },
+        {
+          "index": 12,
+          "code": "AM",
+          "title": "Arden 14 730 | RAM=8GB | Display=1920x1200 | SSD=512GB | Weight=1.43kg | Battery=64Wh",
+          "before_rank": 14,
+          "after_rank": 13,
+          "change": 1
+        },
+        {
+          "index": 15,
+          "code": "AP",
+          "title": "Arden 14 722 | RAM=8GB | Display=2560x1440 | SSD=512GB | Weight=1.34kg | Battery=60Wh",
+          "before_rank": 19,
+          "after_rank": 14,
+          "change": 5
+        },
+        {
+          "index": 3,
+          "code": "AD",
+          "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
+          "before_rank": 20,
+          "after_rank": 15,
+          "change": 5
+        },
+        {
+          "index": 7,
+          "code": "AH",
+          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
+          "before_rank": 7,
+          "after_rank": 16,
+          "change": -9
+        },
+        {
+          "index": 25,
+          "code": "AZ",
+          "title": "Arden 14 107 | RAM=16GB | Display=1920x1080 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
+          "before_rank": 11,
+          "after_rank": 17,
+          "change": -6
         },
         {
           "index": 1,
           "code": "AB",
           "title": "Arden 14 786 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.25kg | Battery=56Wh",
-          "before_rank": 20,
-          "after_rank": 23,
-          "change": -3
+          "before_rank": 17,
+          "after_rank": 18,
+          "change": -1
         },
         {
-          "index": 49,
-          "code": "CA",
-          "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
-          "before_rank": 21,
-          "after_rank": 24,
-          "change": -3
+          "index": 10,
+          "code": "AK",
+          "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
+          "before_rank": 4,
+          "after_rank": 19,
+          "change": -15
+        },
+        {
+          "index": 43,
+          "code": "BS",
+          "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
+          "before_rank": 28,
+          "after_rank": 20,
+          "change": 8
+        },
+        {
+          "index": 20,
+          "code": "AU",
+          "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
+          "before_rank": 24,
+          "after_rank": 21,
+          "change": 3
+        },
+        {
+          "index": 4,
+          "code": "AE",
+          "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
+          "before_rank": 23,
+          "after_rank": 22,
+          "change": 1
         },
         {
           "index": 9,
           "code": "AJ",
           "title": "Arden 14 946 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.28kg | Battery=52Wh",
-          "before_rank": 22,
-          "after_rank": 25,
-          "change": -3
+          "before_rank": 3,
+          "after_rank": 23,
+          "change": -20
         },
         {
-          "index": 13,
-          "code": "AN",
-          "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
+          "index": 8,
+          "code": "AI",
+          "title": "Arden 14 603 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.44kg | Battery=52Wh",
           "before_rank": 25,
+          "after_rank": 24,
+          "change": 1
+        },
+        {
+          "index": 16,
+          "code": "AQ",
+          "title": "Arden 14 660 | RAM=16GB | Display=1920x1080 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 8,
+          "after_rank": 25,
+          "change": -17
+        },
+        {
+          "index": 14,
+          "code": "AO",
+          "title": "Arden 14 772 | RAM=8GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=64Wh",
+          "before_rank": 21,
           "after_rank": 26,
-          "change": -1
+          "change": -5
         },
         {
-          "index": 29,
-          "code": "BE",
-          "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
-          "before_rank": 27,
+          "index": 11,
+          "code": "AL",
+          "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
+          "before_rank": 26,
           "after_rank": 27,
-          "change": 0
-        },
-        {
-          "index": 36,
-          "code": "BL",
-          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
-          "before_rank": 30,
-          "after_rank": 28,
-          "change": 2
-        },
-        {
-          "index": 27,
-          "code": "BC",
-          "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
-          "before_rank": 28,
-          "after_rank": 29,
           "change": -1
-        },
-        {
-          "index": 25,
-          "code": "BA",
-          "title": "Arden 14 107 | RAM=16GB | Display=1920x1080 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 29,
-          "after_rank": 30,
-          "change": -1
-        },
-        {
-          "index": 41,
-          "code": "BR",
-          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
-          "before_rank": 36,
-          "after_rank": 31,
-          "change": 5
         },
         {
           "index": 26,
-          "code": "BB",
+          "code": "BA",
           "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
+          "before_rank": 27,
+          "after_rank": 28,
+          "change": -1
+        },
+        {
+          "index": 27,
+          "code": "BB",
+          "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
+          "before_rank": 31,
+          "after_rank": 29,
+          "change": 2
+        },
+        {
+          "index": 49,
+          "code": "BY",
+          "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
+          "before_rank": 35,
+          "after_rank": 30,
+          "change": 5
+        },
+        {
+          "index": 46,
+          "code": "BV",
+          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
+          "before_rank": 34,
+          "after_rank": 31,
+          "change": 3
+        },
+        {
+          "index": 44,
+          "code": "BT",
+          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
           "before_rank": 39,
           "after_rank": 32,
           "change": 7
         },
         {
-          "index": 48,
-          "code": "BY",
-          "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
+          "index": 28,
+          "code": "BC",
+          "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
           "before_rank": 38,
           "after_rank": 33,
           "change": 5
         },
         {
-          "index": 33,
-          "code": "BI",
-          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
-          "before_rank": 31,
+          "index": 30,
+          "code": "BE",
+          "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 36,
           "after_rank": 34,
+          "change": 2
+        },
+        {
+          "index": 42,
+          "code": "BR",
+          "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
+          "before_rank": 32,
+          "after_rank": 35,
           "change": -3
         },
         {
-          "index": 37,
-          "code": "BM",
-          "title": "Arden 14 646 | RAM=32GB | Display=3840x2160 | SSD=1024GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 33,
-          "after_rank": 35,
-          "change": -2
-        },
-        {
-          "index": 28,
-          "code": "BD",
-          "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
-          "before_rank": 32,
-          "after_rank": 36,
-          "change": -4
-        },
-        {
-          "index": 35,
+          "index": 36,
           "code": "BK",
-          "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
-          "before_rank": 35,
-          "after_rank": 37,
-          "change": -2
+          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
+          "before_rank": 29,
+          "after_rank": 36,
+          "change": -7
         },
         {
-          "index": 47,
+          "index": 48,
           "code": "BX",
-          "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
-          "before_rank": 37,
-          "after_rank": 38,
-          "change": -1
-        },
-        {
-          "index": 32,
-          "code": "BH",
-          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 34,
-          "after_rank": 39,
-          "change": -5
-        },
-        {
-          "index": 39,
-          "code": "BO",
-          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
-          "before_rank": 41,
-          "after_rank": 40,
-          "change": 1
-        },
-        {
-          "index": 45,
-          "code": "BV",
-          "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
-          "before_rank": 42,
-          "after_rank": 41,
-          "change": 1
-        },
-        {
-          "index": 30,
-          "code": "BF",
-          "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 43,
-          "after_rank": 42,
-          "change": 1
+          "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
+          "before_rank": 40,
+          "after_rank": 37,
+          "change": 3
         },
         {
           "index": 31,
-          "code": "BG",
+          "code": "BF",
           "title": "Arden 14 992 | RAM=32GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=64Wh",
+          "before_rank": 43,
+          "after_rank": 38,
+          "change": 5
+        },
+        {
+          "index": 35,
+          "code": "BJ",
+          "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
+          "before_rank": 30,
+          "after_rank": 39,
+          "change": -9
+        },
+        {
+          "index": 45,
+          "code": "BU",
+          "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
+          "before_rank": 33,
+          "after_rank": 40,
+          "change": -7
+        },
+        {
+          "index": 33,
+          "code": "BH",
+          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
+          "before_rank": 37,
+          "after_rank": 41,
+          "change": -4
+        },
+        {
+          "index": 29,
+          "code": "BD",
+          "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
+          "before_rank": 42,
+          "after_rank": 42,
+          "change": 0
+        },
+        {
+          "index": 47,
+          "code": "BW",
+          "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
           "before_rank": 44,
           "after_rank": 43,
           "change": 1
         },
         {
-          "index": 44,
-          "code": "BU",
-          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
-          "before_rank": 40,
+          "index": 37,
+          "code": "BL",
+          "title": "Arden 14 646 | RAM=32GB | Display=3840x2160 | SSD=1024GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 41,
           "after_rank": 44,
-          "change": -4
+          "change": -3
         },
         {
-          "index": 42,
-          "code": "BS",
-          "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
-          "before_rank": 47,
+          "index": 32,
+          "code": "BG",
+          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 48,
           "after_rank": 45,
-          "change": 2
+          "change": 3
         },
         {
-          "index": 34,
-          "code": "BJ",
-          "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
+          "index": 38,
+          "code": "BM",
+          "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
           "before_rank": 45,
           "after_rank": 46,
           "change": -1
         },
         {
-          "index": 46,
-          "code": "BW",
-          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
-          "before_rank": 48,
+          "index": 41,
+          "code": "BP",
+          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
+          "before_rank": 46,
           "after_rank": 47,
-          "change": 1
+          "change": -1
         },
         {
-          "index": 43,
-          "code": "BT",
-          "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
+          "index": 34,
+          "code": "BI",
+          "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
           "before_rank": 49,
           "after_rank": 48,
           "change": 1
         },
         {
           "index": 40,
-          "code": "BP",
+          "code": "BO",
           "title": "Arden 14 243 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.29kg | Battery=52Wh",
-          "before_rank": 46,
+          "before_rank": 47,
           "after_rank": 49,
-          "change": -3
+          "change": -2
         },
         {
-          "index": 38,
+          "index": 39,
           "code": "BN",
-          "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
+          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
           "before_rank": 50,
           "after_rank": 50,
           "change": 0
@@ -965,18 +973,18 @@
     {
       "order": 3,
       "before": {
-        "ndcg_at_10": 0.6294293407417492,
-        "mean_top10_ram_gb": 31.2,
-        "mean_top10_screen_mp": 3.93472,
+        "ndcg_at_10": 0.6816428157221964,
+        "mean_top10_ram_gb": 24,
+        "mean_top10_screen_mp": 5.39136,
         "field_mass": {
-          "ram": 0.0018777660266096063,
-          "display": 0.007502767555706669,
-          "ssd": 0.002577032940848767,
-          "weight": 0.009907279250001011,
-          "battery": 0.003246586127716
+          "ram": 0.00351780090113607,
+          "display": 0.01232578761437253,
+          "ssd": 0.004580506314368904,
+          "weight": 0.013832358914442011,
+          "battery": 0.007065165248604899
         },
-        "focus_mass": 0.009380533582316275,
-        "focus_share": 0.3735562997499469,
+        "focus_mass": 0.0158435885155086,
+        "focus_share": 0.383421291363766,
         "winner": {
           "title": "Arden 14 646 | RAM=32GB | Display=3840x2160 | SSD=1024GB | Weight=1.32kg | Battery=64Wh",
           "name": "Arden 14 646",
@@ -987,58 +995,62 @@
         },
         "top10": [
           "Arden 14 646",
-          "Arden 14 877",
-          "Arden 14 660",
-          "Arden 14 953",
+          "Arden 14 562",
           "Arden 14 603",
-          "Arden 14 124",
-          "Arden 14 377",
-          "Arden 14 211",
+          "Arden 14 660",
+          "Arden 14 871",
+          "Arden 14 243",
+          "Arden 14 252",
           "Arden 14 638",
-          "Arden 14 113"
+          "Arden 14 651",
+          "Arden 14 877"
         ],
-        "tokens": 2678
+        "answer_mass": 0.9999859929084778,
+        "position_rho": 0.7661464585834333,
+        "tokens": 2679
       },
       "after": {
-        "ndcg_at_10": 0.5691281642293085,
-        "mean_top10_ram_gb": 28.8,
-        "mean_top10_screen_mp": 3.93472,
+        "ndcg_at_10": 0.7099617852228112,
+        "mean_top10_ram_gb": 25.6,
+        "mean_top10_screen_mp": 4.97152,
         "field_mass": {
-          "ram": 0.002158102907515058,
-          "display": 0.007946118025017768,
-          "ssd": 0.0024703683286588785,
-          "weight": 0.008510881086522204,
-          "battery": 0.0028948026549642236
+          "ram": 0.00443897050263331,
+          "display": 0.011138975379139993,
+          "ssd": 0.00404559971332219,
+          "weight": 0.01227274908524123,
+          "battery": 0.004715503773013552
         },
-        "focus_mass": 0.010104220932532826,
-        "focus_share": 0.42135554217436894,
+        "focus_mass": 0.015577945881773303,
+        "focus_share": 0.42548977487741513,
         "winner": {
-          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
-          "name": "Arden 14 877",
-          "ram_gb": 16,
-          "resolution": "2560×1440",
-          "screen_mp": 3.6864,
-          "gain": 3
+          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
+          "name": "Arden 14 562",
+          "ram_gb": 64,
+          "resolution": "3840×2160",
+          "screen_mp": 8.2944,
+          "gain": 8
         },
         "top10": [
-          "Arden 14 877",
+          "Arden 14 562",
           "Arden 14 646",
           "Arden 14 603",
+          "Arden 14 871",
+          "Arden 14 877",
           "Arden 14 660",
-          "Arden 14 953",
-          "Arden 14 124",
-          "Arden 14 638",
-          "Arden 14 211",
-          "Arden 14 377",
-          "Arden 14 651"
+          "Arden 14 243",
+          "Arden 14 425",
+          "Arden 14 651",
+          "Arden 14 638"
         ],
-        "tokens": 2681
+        "answer_mass": 0.9999950528144836,
+        "position_rho": 0.7478991596638656,
+        "tokens": 2682
       },
       "ranks": [
         {
-          "index": 2,
-          "code": "AC",
-          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
+          "index": 13,
+          "code": "AN",
+          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
           "before_rank": 2,
           "after_rank": 1,
           "change": 1
@@ -1055,152 +1067,168 @@
           "index": 0,
           "code": "AA",
           "title": "Arden 14 603 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.44kg | Battery=52Wh",
-          "before_rank": 5,
+          "before_rank": 3,
           "after_rank": 3,
-          "change": 2
+          "change": 0
+        },
+        {
+          "index": 24,
+          "code": "AY",
+          "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
+          "before_rank": 5,
+          "after_rank": 4,
+          "change": 1
+        },
+        {
+          "index": 2,
+          "code": "AC",
+          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
+          "before_rank": 10,
+          "after_rank": 5,
+          "change": 5
         },
         {
           "index": 12,
           "code": "AM",
           "title": "Arden 14 660 | RAM=16GB | Display=1920x1080 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 3,
-          "after_rank": 4,
-          "change": -1
-        },
-        {
-          "index": 6,
-          "code": "AG",
-          "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
           "before_rank": 4,
-          "after_rank": 5,
+          "after_rank": 6,
+          "change": -2
+        },
+        {
+          "index": 25,
+          "code": "AZ",
+          "title": "Arden 14 243 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.29kg | Battery=52Wh",
+          "before_rank": 6,
+          "after_rank": 7,
           "change": -1
         },
         {
-          "index": 22,
-          "code": "AW",
-          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
-          "before_rank": 6,
-          "after_rank": 6,
+          "index": 20,
+          "code": "AU",
+          "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
+          "before_rank": 17,
+          "after_rank": 8,
+          "change": 9
+        },
+        {
+          "index": 21,
+          "code": "AV",
+          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 9,
+          "after_rank": 9,
           "change": 0
         },
         {
           "index": 17,
           "code": "AR",
           "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
-          "before_rank": 9,
-          "after_rank": 7,
-          "change": 2
-        },
-        {
-          "index": 4,
-          "code": "AE",
-          "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
           "before_rank": 8,
-          "after_rank": 8,
-          "change": 0
-        },
-        {
-          "index": 8,
-          "code": "AI",
-          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 7,
-          "after_rank": 9,
-          "change": -2
-        },
-        {
-          "index": 21,
-          "code": "AV",
-          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
-          "before_rank": 11,
           "after_rank": 10,
-          "change": 1
-        },
-        {
-          "index": 10,
-          "code": "AK",
-          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 12,
-          "after_rank": 11,
-          "change": 1
-        },
-        {
-          "index": 11,
-          "code": "AL",
-          "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
-          "before_rank": 10,
-          "after_rank": 12,
           "change": -2
         },
         {
-          "index": 16,
-          "code": "AQ",
-          "title": "Arden 14 107 | RAM=16GB | Display=1920x1080 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 13,
-          "after_rank": 13,
-          "change": 0
-        },
-        {
-          "index": 5,
-          "code": "AF",
-          "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
-          "before_rank": 17,
-          "after_rank": 14,
-          "change": 3
-        },
-        {
-          "index": 20,
-          "code": "AU",
-          "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
-          "before_rank": 18,
-          "after_rank": 15,
-          "change": 3
-        },
-        {
-          "index": 15,
-          "code": "AP",
-          "title": "Arden 14 722 | RAM=8GB | Display=2560x1440 | SSD=512GB | Weight=1.34kg | Battery=60Wh",
-          "before_rank": 15,
-          "after_rank": 16,
-          "change": -1
-        },
-        {
-          "index": 7,
-          "code": "AH",
-          "title": "Arden 14 772 | RAM=8GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=64Wh",
-          "before_rank": 14,
-          "after_rank": 17,
-          "change": -3
-        },
-        {
-          "index": 14,
-          "code": "AO",
-          "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
+          "index": 22,
+          "code": "AW",
+          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
           "before_rank": 16,
-          "after_rank": 18,
-          "change": -2
+          "after_rank": 11,
+          "change": 5
         },
         {
           "index": 23,
           "code": "AX",
           "title": "Arden 14 992 | RAM=32GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=64Wh",
-          "before_rank": 20,
-          "after_rank": 19,
+          "before_rank": 13,
+          "after_rank": 12,
           "change": 1
         },
         {
-          "index": 49,
-          "code": "CA",
-          "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
-          "before_rank": 22,
-          "after_rank": 20,
-          "change": 2
+          "index": 18,
+          "code": "AS",
+          "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
+          "before_rank": 7,
+          "after_rank": 13,
+          "change": -6
         },
         {
-          "index": 24,
-          "code": "AZ",
-          "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
-          "before_rank": 21,
+          "index": 5,
+          "code": "AF",
+          "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
+          "before_rank": 14,
+          "after_rank": 14,
+          "change": 0
+        },
+        {
+          "index": 4,
+          "code": "AE",
+          "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
+          "before_rank": 25,
+          "after_rank": 15,
+          "change": 10
+        },
+        {
+          "index": 14,
+          "code": "AO",
+          "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
+          "before_rank": 22,
+          "after_rank": 16,
+          "change": 6
+        },
+        {
+          "index": 9,
+          "code": "AJ",
+          "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 15,
+          "after_rank": 17,
+          "change": -2
+        },
+        {
+          "index": 7,
+          "code": "AH",
+          "title": "Arden 14 772 | RAM=8GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=64Wh",
+          "before_rank": 18,
+          "after_rank": 18,
+          "change": 0
+        },
+        {
+          "index": 19,
+          "code": "AT",
+          "title": "Arden 14 786 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.25kg | Battery=56Wh",
+          "before_rank": 24,
+          "after_rank": 19,
+          "change": 5
+        },
+        {
+          "index": 8,
+          "code": "AI",
+          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 20,
+          "after_rank": 20,
+          "change": 0
+        },
+        {
+          "index": 6,
+          "code": "AG",
+          "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
+          "before_rank": 11,
           "after_rank": 21,
+          "change": -10
+        },
+        {
+          "index": 10,
+          "code": "AK",
+          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
+          "before_rank": 21,
+          "after_rank": 22,
+          "change": -1
+        },
+        {
+          "index": 15,
+          "code": "AP",
+          "title": "Arden 14 722 | RAM=8GB | Display=2560x1440 | SSD=512GB | Weight=1.34kg | Battery=60Wh",
+          "before_rank": 23,
+          "after_rank": 23,
           "change": 0
         },
         {
@@ -1208,250 +1236,234 @@
           "code": "AB",
           "title": "Arden 14 730 | RAM=8GB | Display=1920x1200 | SSD=512GB | Weight=1.43kg | Battery=64Wh",
           "before_rank": 19,
-          "after_rank": 22,
-          "change": -3
+          "after_rank": 24,
+          "change": -5
         },
         {
-          "index": 19,
-          "code": "AT",
-          "title": "Arden 14 786 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.25kg | Battery=56Wh",
-          "before_rank": 24,
-          "after_rank": 23,
+          "index": 11,
+          "code": "AL",
+          "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 12,
+          "after_rank": 25,
+          "change": -13
+        },
+        {
+          "index": 16,
+          "code": "AQ",
+          "title": "Arden 14 107 | RAM=16GB | Display=1920x1080 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
+          "before_rank": 27,
+          "after_rank": 26,
           "change": 1
         },
         {
-          "index": 13,
-          "code": "AN",
-          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
-          "before_rank": 23,
-          "after_rank": 24,
+          "index": 26,
+          "code": "BA",
+          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 26,
+          "after_rank": 27,
           "change": -1
         },
         {
-          "index": 18,
-          "code": "AS",
-          "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
-          "before_rank": 25,
-          "after_rank": 25,
-          "change": 0
-        },
-        {
-          "index": 9,
-          "code": "AJ",
-          "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 26,
-          "after_rank": 26,
-          "change": 0
-        },
-        {
           "index": 29,
-          "code": "BE",
+          "code": "BD",
           "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 27,
-          "after_rank": 27,
-          "change": 0
-        },
-        {
-          "index": 27,
-          "code": "BC",
-          "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
           "before_rank": 28,
           "after_rank": 28,
           "change": 0
         },
         {
-          "index": 28,
-          "code": "BD",
-          "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
+          "index": 49,
+          "code": "BY",
+          "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
           "before_rank": 29,
           "after_rank": 29,
           "change": 0
         },
         {
-          "index": 25,
-          "code": "BA",
-          "title": "Arden 14 243 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.29kg | Battery=52Wh",
+          "index": 45,
+          "code": "BU",
+          "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
           "before_rank": 30,
           "after_rank": 30,
           "change": 0
         },
         {
-          "index": 33,
-          "code": "BI",
-          "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
-          "before_rank": 31,
+          "index": 39,
+          "code": "BN",
+          "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
+          "before_rank": 34,
           "after_rank": 31,
-          "change": 0
+          "change": 3
         },
         {
-          "index": 36,
-          "code": "BL",
-          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
-          "before_rank": 32,
+          "index": 30,
+          "code": "BE",
+          "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
+          "before_rank": 31,
           "after_rank": 32,
-          "change": 0
+          "change": -1
         },
         {
-          "index": 48,
-          "code": "BY",
-          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
+          "index": 28,
+          "code": "BC",
+          "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
           "before_rank": 33,
           "after_rank": 33,
           "change": 0
         },
         {
-          "index": 26,
-          "code": "BB",
-          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 37,
+          "index": 36,
+          "code": "BK",
+          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
+          "before_rank": 32,
           "after_rank": 34,
-          "change": 3
-        },
-        {
-          "index": 41,
-          "code": "BR",
-          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
-          "before_rank": 35,
-          "after_rank": 35,
-          "change": 0
-        },
-        {
-          "index": 37,
-          "code": "BM",
-          "title": "Arden 14 946 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.28kg | Battery=52Wh",
-          "before_rank": 34,
-          "after_rank": 36,
           "change": -2
         },
         {
-          "index": 35,
-          "code": "BK",
-          "title": "Arden 14 404 | RAM=24GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
+          "index": 27,
+          "code": "BB",
+          "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
           "before_rank": 36,
+          "after_rank": 35,
+          "change": 1
+        },
+        {
+          "index": 46,
+          "code": "BV",
+          "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
+          "before_rank": 39,
+          "after_rank": 36,
+          "change": 3
+        },
+        {
+          "index": 33,
+          "code": "BH",
+          "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
+          "before_rank": 41,
           "after_rank": 37,
-          "change": -1
+          "change": 4
         },
         {
-          "index": 47,
+          "index": 48,
           "code": "BX",
-          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
-          "before_rank": 38,
+          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
+          "before_rank": 45,
           "after_rank": 38,
-          "change": 0
+          "change": 7
         },
         {
-          "index": 39,
-          "code": "BO",
-          "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
+          "index": 35,
+          "code": "BJ",
+          "title": "Arden 14 404 | RAM=24GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
           "before_rank": 40,
           "after_rank": 39,
           "change": 1
         },
         {
-          "index": 32,
-          "code": "BH",
-          "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
-          "before_rank": 39,
+          "index": 42,
+          "code": "BR",
+          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
+          "before_rank": 38,
           "after_rank": 40,
-          "change": -1
+          "change": -2
         },
         {
-          "index": 44,
-          "code": "BU",
-          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
-          "before_rank": 41,
+          "index": 38,
+          "code": "BM",
+          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
+          "before_rank": 35,
           "after_rank": 41,
-          "change": 0
+          "change": -6
         },
         {
-          "index": 45,
-          "code": "BV",
-          "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
+          "index": 40,
+          "code": "BO",
+          "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
           "before_rank": 42,
           "after_rank": 42,
           "change": 0
         },
         {
-          "index": 30,
-          "code": "BF",
-          "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
+          "index": 44,
+          "code": "BT",
+          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
           "before_rank": 43,
           "after_rank": 43,
           "change": 0
         },
         {
           "index": 31,
-          "code": "BG",
+          "code": "BF",
           "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
           "before_rank": 44,
           "after_rank": 44,
           "change": 0
         },
         {
-          "index": 43,
-          "code": "BT",
-          "title": "Arden 14 900 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 49,
+          "index": 37,
+          "code": "BL",
+          "title": "Arden 14 946 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.28kg | Battery=52Wh",
+          "before_rank": 37,
           "after_rank": 45,
-          "change": 4
+          "change": -8
         },
         {
-          "index": 46,
+          "index": 47,
           "code": "BW",
-          "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
-          "before_rank": 48,
+          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
+          "before_rank": 49,
           "after_rank": 46,
-          "change": 2
+          "change": 3
+        },
+        {
+          "index": 32,
+          "code": "BG",
+          "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
+          "before_rank": 48,
+          "after_rank": 47,
+          "change": 1
         },
         {
           "index": 34,
-          "code": "BJ",
+          "code": "BI",
           "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
-          "before_rank": 47,
-          "after_rank": 47,
-          "change": 0
-        },
-        {
-          "index": 40,
-          "code": "BP",
-          "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
-          "before_rank": 45,
-          "after_rank": 48,
-          "change": -3
-        },
-        {
-          "index": 42,
-          "code": "BS",
-          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
           "before_rank": 46,
-          "after_rank": 49,
-          "change": -3
+          "after_rank": 48,
+          "change": -2
         },
         {
-          "index": 38,
-          "code": "BN",
-          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
+          "index": 41,
+          "code": "BP",
+          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
           "before_rank": 50,
+          "after_rank": 49,
+          "change": 1
+        },
+        {
+          "index": 43,
+          "code": "BS",
+          "title": "Arden 14 900 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 47,
           "after_rank": 50,
-          "change": 0
+          "change": -3
         }
       ]
     },
     {
       "order": 4,
       "before": {
-        "ndcg_at_10": 0.7603642989578613,
-        "mean_top10_ram_gb": 40.8,
-        "mean_top10_screen_mp": 4.94848,
+        "ndcg_at_10": 0.7336928954272066,
+        "mean_top10_ram_gb": 32,
+        "mean_top10_screen_mp": 4.1728,
         "field_mass": {
-          "ram": 0.0020570512629092264,
-          "display": 0.007777453459482331,
-          "ssd": 0.004767803895617817,
-          "weight": 0.011179876417827472,
-          "battery": 0.0035715087664129896
+          "ram": 0.0034471788635528355,
+          "display": 0.01267073621926329,
+          "ssd": 0.007067873866162699,
+          "weight": 0.014703517574162106,
+          "battery": 0.00855652123937034
         },
-        "focus_mass": 0.009834504722391557,
-        "focus_share": 0.3350346565800105,
+        "focus_mass": 0.016117915082816126,
+        "focus_share": 0.3470261132007576,
         "winner": {
           "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
           "name": "Arden 14 672",
@@ -1462,31 +1474,33 @@
         },
         "top10": [
           "Arden 14 672",
-          "Arden 14 243",
-          "Arden 14 164",
-          "Arden 14 871",
           "Arden 14 646",
+          "Arden 14 696",
+          "Arden 14 377",
+          "Arden 14 243",
+          "Arden 14 992",
+          "Arden 14 900",
+          "Arden 14 677",
           "Arden 14 211",
-          "Arden 14 290",
-          "Arden 14 471",
-          "Arden 14 887",
           "Arden 14 983"
         ],
-        "tokens": 2678
+        "answer_mass": 0.9999995827674866,
+        "position_rho": 0.6822088835534214,
+        "tokens": 2679
       },
       "after": {
-        "ndcg_at_10": 0.752389101506805,
-        "mean_top10_ram_gb": 45.6,
-        "mean_top10_screen_mp": 4.2854399999999995,
+        "ndcg_at_10": 0.7103679457745311,
+        "mean_top10_ram_gb": 38.4,
+        "mean_top10_screen_mp": 3.90656,
         "field_mass": {
-          "ram": 0.002409214836461615,
-          "display": 0.006164745273849803,
-          "ssd": 0.00331597979277376,
-          "weight": 0.009794129960482678,
-          "battery": 0.0032424798613419625
+          "ram": 0.004406560979077767,
+          "display": 0.011397787437658735,
+          "ssd": 0.004548858210000617,
+          "weight": 0.013828983883058754,
+          "battery": 0.005464854491947335
         },
-        "focus_mass": 0.008573960110311418,
-        "focus_share": 0.34396898908729484,
+        "focus_mass": 0.015804348416736502,
+        "focus_share": 0.3986261376110531,
         "winner": {
           "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
           "name": "Arden 14 672",
@@ -1497,17 +1511,19 @@
         },
         "top10": [
           "Arden 14 672",
-          "Arden 14 887",
           "Arden 14 646",
+          "Arden 14 887",
+          "Arden 14 696",
           "Arden 14 243",
           "Arden 14 164",
+          "Arden 14 677",
           "Arden 14 211",
-          "Arden 14 871",
-          "Arden 14 290",
-          "Arden 14 900",
-          "Arden 14 360"
+          "Arden 14 385",
+          "Arden 14 101"
         ],
-        "tokens": 2681
+        "answer_mass": 1.0,
+        "position_rho": 0.7748859543817527,
+        "tokens": 2682
       },
       "ranks": [
         {
@@ -1519,414 +1535,414 @@
           "change": 0
         },
         {
-          "index": 4,
-          "code": "AE",
-          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
-          "before_rank": 9,
-          "after_rank": 2,
-          "change": 7
-        },
-        {
           "index": 0,
           "code": "AA",
           "title": "Arden 14 646 | RAM=32GB | Display=3840x2160 | SSD=1024GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 5,
+          "before_rank": 2,
+          "after_rank": 2,
+          "change": 0
+        },
+        {
+          "index": 4,
+          "code": "AE",
+          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
+          "before_rank": 26,
           "after_rank": 3,
-          "change": 2
+          "change": 23
+        },
+        {
+          "index": 13,
+          "code": "AN",
+          "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
+          "before_rank": 3,
+          "after_rank": 4,
+          "change": -1
         },
         {
           "index": 2,
           "code": "AC",
           "title": "Arden 14 243 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.29kg | Battery=52Wh",
-          "before_rank": 2,
-          "after_rank": 4,
-          "change": -2
+          "before_rank": 5,
+          "after_rank": 5,
+          "change": 0
         },
         {
           "index": 8,
           "code": "AI",
           "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
-          "before_rank": 3,
-          "after_rank": 5,
-          "change": -2
+          "before_rank": 18,
+          "after_rank": 6,
+          "change": 12
+        },
+        {
+          "index": 24,
+          "code": "AY",
+          "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 8,
+          "after_rank": 7,
+          "change": 1
         },
         {
           "index": 22,
           "code": "AW",
           "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
-          "before_rank": 6,
-          "after_rank": 6,
-          "change": 0
-        },
-        {
-          "index": 6,
-          "code": "AG",
-          "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
-          "before_rank": 4,
-          "after_rank": 7,
-          "change": -3
-        },
-        {
-          "index": 3,
-          "code": "AD",
-          "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
-          "before_rank": 7,
+          "before_rank": 9,
           "after_rank": 8,
-          "change": -1
+          "change": 1
+        },
+        {
+          "index": 5,
+          "code": "AF",
+          "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
+          "before_rank": 17,
+          "after_rank": 9,
+          "change": 8
+        },
+        {
+          "index": 15,
+          "code": "AP",
+          "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
+          "before_rank": 14,
+          "after_rank": 10,
+          "change": 4
         },
         {
           "index": 21,
           "code": "AV",
           "title": "Arden 14 900 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 7,
+          "after_rank": 11,
+          "change": -4
+        },
+        {
+          "index": 23,
+          "code": "AX",
+          "title": "Arden 14 992 | RAM=32GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=64Wh",
+          "before_rank": 6,
+          "after_rank": 12,
+          "change": -6
+        },
+        {
+          "index": 20,
+          "code": "AU",
+          "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
+          "before_rank": 24,
+          "after_rank": 13,
+          "change": 11
+        },
+        {
+          "index": 3,
+          "code": "AD",
+          "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
+          "before_rank": 11,
+          "after_rank": 14,
+          "change": -3
+        },
+        {
+          "index": 6,
+          "code": "AG",
+          "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
           "before_rank": 12,
-          "after_rank": 9,
-          "change": 3
+          "after_rank": 15,
+          "change": -3
+        },
+        {
+          "index": 38,
+          "code": "BM",
+          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 4,
+          "after_rank": 16,
+          "change": -12
+        },
+        {
+          "index": 7,
+          "code": "AH",
+          "title": "Arden 14 946 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.28kg | Battery=52Wh",
+          "before_rank": 22,
+          "after_rank": 17,
+          "change": 5
         },
         {
           "index": 10,
           "code": "AK",
           "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
-          "before_rank": 13,
-          "after_rank": 10,
-          "change": 3
+          "before_rank": 20,
+          "after_rank": 18,
+          "change": 2
         },
         {
-          "index": 16,
-          "code": "AQ",
-          "title": "Arden 14 404 | RAM=24GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
-          "before_rank": 15,
-          "after_rank": 11,
-          "change": 4
-        },
-        {
-          "index": 11,
-          "code": "AL",
-          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
-          "before_rank": 8,
-          "after_rank": 12,
-          "change": -4
+          "index": 9,
+          "code": "AJ",
+          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
+          "before_rank": 19,
+          "after_rank": 19,
+          "change": 0
         },
         {
           "index": 14,
           "code": "AO",
           "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
-          "before_rank": 14,
-          "after_rank": 13,
-          "change": 1
+          "before_rank": 23,
+          "after_rank": 20,
+          "change": 3
         },
         {
           "index": 17,
           "code": "AR",
           "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
           "before_rank": 10,
-          "after_rank": 14,
-          "change": -4
-        },
-        {
-          "index": 15,
-          "code": "AP",
-          "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 11,
-          "after_rank": 15,
-          "change": -4
-        },
-        {
-          "index": 20,
-          "code": "AU",
-          "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
-          "before_rank": 18,
-          "after_rank": 16,
-          "change": 2
-        },
-        {
-          "index": 5,
-          "code": "AF",
-          "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
-          "before_rank": 20,
-          "after_rank": 17,
-          "change": 3
-        },
-        {
-          "index": 7,
-          "code": "AH",
-          "title": "Arden 14 946 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.28kg | Battery=52Wh",
-          "before_rank": 16,
-          "after_rank": 18,
-          "change": -2
-        },
-        {
-          "index": 23,
-          "code": "AX",
-          "title": "Arden 14 992 | RAM=32GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=64Wh",
-          "before_rank": 19,
-          "after_rank": 19,
-          "change": 0
-        },
-        {
-          "index": 49,
-          "code": "CA",
-          "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
-          "before_rank": 17,
-          "after_rank": 20,
-          "change": -3
-        },
-        {
-          "index": 24,
-          "code": "AZ",
-          "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 22,
           "after_rank": 21,
-          "change": 1
+          "change": -11
         },
         {
-          "index": 13,
-          "code": "AN",
-          "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
-          "before_rank": 21,
+          "index": 11,
+          "code": "AL",
+          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
+          "before_rank": 13,
           "after_rank": 22,
-          "change": -1
+          "change": -9
         },
         {
           "index": 19,
           "code": "AT",
           "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
-          "before_rank": 25,
+          "before_rank": 27,
           "after_rank": 23,
-          "change": 2
-        },
-        {
-          "index": 1,
-          "code": "AB",
-          "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
-          "before_rank": 23,
-          "after_rank": 24,
-          "change": -1
-        },
-        {
-          "index": 9,
-          "code": "AJ",
-          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
-          "before_rank": 24,
-          "after_rank": 25,
-          "change": -1
+          "change": 4
         },
         {
           "index": 18,
           "code": "AS",
           "title": "Arden 14 772 | RAM=8GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=64Wh",
-          "before_rank": 26,
+          "before_rank": 15,
+          "after_rank": 24,
+          "change": -9
+        },
+        {
+          "index": 25,
+          "code": "AZ",
+          "title": "Arden 14 730 | RAM=8GB | Display=1920x1200 | SSD=512GB | Weight=1.43kg | Battery=64Wh",
+          "before_rank": 16,
+          "after_rank": 25,
+          "change": -9
+        },
+        {
+          "index": 1,
+          "code": "AB",
+          "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
+          "before_rank": 21,
           "after_rank": 26,
-          "change": 0
+          "change": -5
         },
         {
-          "index": 29,
-          "code": "BE",
-          "title": "Arden 14 786 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.25kg | Battery=56Wh",
-          "before_rank": 29,
-          "after_rank": 27,
-          "change": 2
-        },
-        {
-          "index": 37,
-          "code": "BM",
-          "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
-          "before_rank": 27,
-          "after_rank": 28,
-          "change": -1
-        },
-        {
-          "index": 27,
-          "code": "BC",
-          "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
+          "index": 16,
+          "code": "AQ",
+          "title": "Arden 14 404 | RAM=24GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
           "before_rank": 28,
-          "after_rank": 29,
-          "change": -1
+          "after_rank": 27,
+          "change": 1
         },
         {
-          "index": 33,
-          "code": "BI",
-          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
+          "index": 26,
+          "code": "BA",
+          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 25,
+          "after_rank": 28,
+          "change": -3
+        },
+        {
+          "index": 30,
+          "code": "BE",
+          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
+          "before_rank": 35,
+          "after_rank": 29,
+          "change": 6
+        },
+        {
+          "index": 49,
+          "code": "BY",
+          "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
           "before_rank": 30,
           "after_rank": 30,
           "change": 0
         },
         {
-          "index": 25,
-          "code": "BA",
-          "title": "Arden 14 730 | RAM=8GB | Display=1920x1200 | SSD=512GB | Weight=1.43kg | Battery=64Wh",
-          "before_rank": 31,
+          "index": 27,
+          "code": "BB",
+          "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
+          "before_rank": 32,
           "after_rank": 31,
+          "change": 1
+        },
+        {
+          "index": 28,
+          "code": "BC",
+          "title": "Arden 14 660 | RAM=16GB | Display=1920x1080 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 29,
+          "after_rank": 32,
+          "change": -3
+        },
+        {
+          "index": 45,
+          "code": "BU",
+          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
+          "before_rank": 31,
+          "after_rank": 33,
+          "change": -2
+        },
+        {
+          "index": 48,
+          "code": "BX",
+          "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
+          "before_rank": 34,
+          "after_rank": 34,
+          "change": 0
+        },
+        {
+          "index": 33,
+          "code": "BH",
+          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
+          "before_rank": 42,
+          "after_rank": 35,
+          "change": 7
+        },
+        {
+          "index": 35,
+          "code": "BJ",
+          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 36,
+          "after_rank": 36,
           "change": 0
         },
         {
           "index": 36,
-          "code": "BL",
-          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
-          "before_rank": 32,
-          "after_rank": 32,
-          "change": 0
-        },
-        {
-          "index": 28,
-          "code": "BD",
-          "title": "Arden 14 660 | RAM=16GB | Display=1920x1080 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 33,
-          "after_rank": 33,
-          "change": 0
-        },
-        {
-          "index": 48,
-          "code": "BY",
-          "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
-          "before_rank": 37,
-          "after_rank": 34,
-          "change": 3
-        },
-        {
-          "index": 35,
           "code": "BK",
-          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 35,
-          "after_rank": 35,
+          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
+          "before_rank": 33,
+          "after_rank": 37,
+          "change": -4
+        },
+        {
+          "index": 31,
+          "code": "BF",
+          "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
+          "before_rank": 43,
+          "after_rank": 38,
+          "change": 5
+        },
+        {
+          "index": 46,
+          "code": "BV",
+          "title": "Arden 14 603 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.44kg | Battery=52Wh",
+          "before_rank": 39,
+          "after_rank": 39,
           "change": 0
         },
         {
-          "index": 47,
-          "code": "BX",
-          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
-          "before_rank": 34,
-          "after_rank": 36,
-          "change": -2
+          "index": 29,
+          "code": "BD",
+          "title": "Arden 14 786 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.25kg | Battery=56Wh",
+          "before_rank": 40,
+          "after_rank": 40,
+          "change": 0
         },
         {
-          "index": 26,
-          "code": "BB",
-          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
-          "before_rank": 38,
-          "after_rank": 37,
-          "change": 1
+          "index": 44,
+          "code": "BT",
+          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
+          "before_rank": 45,
+          "after_rank": 41,
+          "change": 4
         },
         {
           "index": 41,
-          "code": "BR",
+          "code": "BP",
           "title": "Arden 14 722 | RAM=8GB | Display=2560x1440 | SSD=512GB | Weight=1.34kg | Battery=60Wh",
-          "before_rank": 36,
-          "after_rank": 38,
+          "before_rank": 44,
+          "after_rank": 42,
+          "change": 2
+        },
+        {
+          "index": 47,
+          "code": "BW",
+          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
+          "before_rank": 46,
+          "after_rank": 43,
+          "change": 3
+        },
+        {
+          "index": 40,
+          "code": "BO",
+          "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
+          "before_rank": 41,
+          "after_rank": 44,
+          "change": -3
+        },
+        {
+          "index": 42,
+          "code": "BR",
+          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
+          "before_rank": 38,
+          "after_rank": 45,
+          "change": -7
+        },
+        {
+          "index": 37,
+          "code": "BL",
+          "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
+          "before_rank": 37,
+          "after_rank": 46,
+          "change": -9
+        },
+        {
+          "index": 32,
+          "code": "BG",
+          "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 50,
+          "after_rank": 47,
+          "change": 3
+        },
+        {
+          "index": 34,
+          "code": "BI",
+          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
+          "before_rank": 49,
+          "after_rank": 48,
+          "change": 1
+        },
+        {
+          "index": 43,
+          "code": "BS",
+          "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
+          "before_rank": 47,
+          "after_rank": 49,
           "change": -2
         },
         {
           "index": 39,
-          "code": "BO",
-          "title": "Arden 14 107 | RAM=16GB | Display=1920x1080 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 40,
-          "after_rank": 39,
-          "change": 1
-        },
-        {
-          "index": 45,
-          "code": "BV",
-          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
-          "before_rank": 42,
-          "after_rank": 40,
-          "change": 2
-        },
-        {
-          "index": 32,
-          "code": "BH",
-          "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
-          "before_rank": 39,
-          "after_rank": 41,
-          "change": -2
-        },
-        {
-          "index": 44,
-          "code": "BU",
-          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
-          "before_rank": 41,
-          "after_rank": 42,
-          "change": -1
-        },
-        {
-          "index": 30,
-          "code": "BF",
-          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
-          "before_rank": 43,
-          "after_rank": 43,
-          "change": 0
-        },
-        {
-          "index": 31,
-          "code": "BG",
-          "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 44,
-          "after_rank": 44,
-          "change": 0
-        },
-        {
-          "index": 40,
-          "code": "BP",
-          "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
-          "before_rank": 45,
-          "after_rank": 45,
-          "change": 0
-        },
-        {
-          "index": 46,
-          "code": "BW",
-          "title": "Arden 14 603 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.44kg | Battery=52Wh",
-          "before_rank": 48,
-          "after_rank": 46,
-          "change": 2
-        },
-        {
-          "index": 34,
-          "code": "BJ",
-          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 46,
-          "after_rank": 47,
-          "change": -1
-        },
-        {
-          "index": 42,
-          "code": "BS",
-          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
-          "before_rank": 47,
-          "after_rank": 48,
-          "change": -1
-        },
-        {
-          "index": 43,
-          "code": "BT",
-          "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
-          "before_rank": 50,
-          "after_rank": 49,
-          "change": 1
-        },
-        {
-          "index": 38,
           "code": "BN",
-          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 49,
+          "title": "Arden 14 107 | RAM=16GB | Display=1920x1080 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
+          "before_rank": 48,
           "after_rank": 50,
-          "change": -1
+          "change": -2
         }
       ]
     },
     {
       "order": 5,
       "before": {
-        "ndcg_at_10": 0.7709128222595233,
-        "mean_top10_ram_gb": 33.6,
-        "mean_top10_screen_mp": 5.23776,
+        "ndcg_at_10": 0.7873100378907241,
+        "mean_top10_ram_gb": 37.6,
+        "mean_top10_screen_mp": 5.61152,
         "field_mass": {
-          "ram": 0.001960019975740579,
-          "display": 0.00723930973822462,
-          "ssd": 0.002824175231467052,
-          "weight": 0.008545568999352327,
-          "battery": 0.0032797468991248024
+          "ram": 0.003752455039830238,
+          "display": 0.010912339334652188,
+          "ssd": 0.003999026520205007,
+          "weight": 0.013313615252172895,
+          "battery": 0.0064367551033228665
         },
-        "focus_mass": 0.009199329713965199,
-        "focus_share": 0.3857352015084874,
+        "focus_mass": 0.014664794374482426,
+        "focus_share": 0.38175460415068585,
         "winner": {
           "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
           "name": "Arden 14 100",
@@ -1937,474 +1953,482 @@
         },
         "top10": [
           "Arden 14 100",
-          "Arden 14 659",
-          "Arden 14 646",
           "Arden 14 786",
-          "Arden 14 211",
-          "Arden 14 871",
-          "Arden 14 450",
+          "Arden 14 562",
+          "Arden 14 252",
+          "Arden 14 164",
+          "Arden 14 946",
           "Arden 14 410",
-          "Arden 14 696",
-          "Arden 14 992"
+          "Arden 14 404",
+          "Arden 14 659",
+          "Arden 14 603"
         ],
-        "tokens": 2678
+        "answer_mass": 0.9998682737350464,
+        "position_rho": 0.6598319327731093,
+        "tokens": 2679
       },
       "after": {
-        "ndcg_at_10": 0.7410024954429373,
-        "mean_top10_ram_gb": 32.8,
-        "mean_top10_screen_mp": 5.03552,
+        "ndcg_at_10": 0.8218094757429211,
+        "mean_top10_ram_gb": 43.2,
+        "mean_top10_screen_mp": 5.15072,
         "field_mass": {
-          "ram": 0.002321098795391663,
-          "display": 0.00698500978097627,
-          "ssd": 0.0025299250389707595,
-          "weight": 0.008889490698948066,
-          "battery": 0.0029958361906210484
+          "ram": 0.004901626089122146,
+          "display": 0.011445507704024749,
+          "ssd": 0.0037145453852645005,
+          "weight": 0.012032260682190099,
+          "battery": 0.004864987219661998
         },
-        "focus_mass": 0.009306108576367933,
-        "focus_share": 0.39230922587439937,
+        "focus_mass": 0.016347133793146895,
+        "focus_share": 0.44230542076196955,
         "winner": {
-          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "name": "Arden 14 100",
+          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
+          "name": "Arden 14 562",
           "ram_gb": 64,
-          "resolution": "2560×1600",
-          "screen_mp": 4.096,
-          "gain": 7
+          "resolution": "3840×2160",
+          "screen_mp": 8.2944,
+          "gain": 8
         },
         "top10": [
-          "Arden 14 100",
-          "Arden 14 646",
-          "Arden 14 659",
+          "Arden 14 562",
           "Arden 14 786",
-          "Arden 14 871",
-          "Arden 14 450",
-          "Arden 14 211",
-          "Arden 14 696",
+          "Arden 14 100",
+          "Arden 14 946",
+          "Arden 14 646",
+          "Arden 14 164",
+          "Arden 14 659",
           "Arden 14 410",
-          "Arden 14 946"
+          "Arden 14 360",
+          "Arden 14 404"
         ],
-        "tokens": 2681
+        "answer_mass": 0.9999950528144836,
+        "position_rho": 0.779015606242497,
+        "tokens": 2682
       },
       "ranks": [
         {
-          "index": 12,
-          "code": "AM",
-          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 1,
-          "after_rank": 1,
-          "change": 0
-        },
-        {
-          "index": 6,
-          "code": "AG",
-          "title": "Arden 14 646 | RAM=32GB | Display=3840x2160 | SSD=1024GB | Weight=1.32kg | Battery=64Wh",
+          "index": 15,
+          "code": "AP",
+          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
           "before_rank": 3,
-          "after_rank": 2,
-          "change": 1
-        },
-        {
-          "index": 2,
-          "code": "AC",
-          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
-          "before_rank": 2,
-          "after_rank": 3,
-          "change": -1
+          "after_rank": 1,
+          "change": 2
         },
         {
           "index": 0,
           "code": "AA",
           "title": "Arden 14 786 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.25kg | Battery=56Wh",
-          "before_rank": 4,
-          "after_rank": 4,
+          "before_rank": 2,
+          "after_rank": 2,
           "change": 0
         },
         {
-          "index": 22,
-          "code": "AW",
-          "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
-          "before_rank": 6,
-          "after_rank": 5,
-          "change": 1
-        },
-        {
-          "index": 3,
-          "code": "AD",
-          "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
-          "before_rank": 7,
-          "after_rank": 6,
-          "change": 1
-        },
-        {
-          "index": 8,
-          "code": "AI",
-          "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
-          "before_rank": 5,
-          "after_rank": 7,
+          "index": 12,
+          "code": "AM",
+          "title": "Arden 14 100 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
+          "before_rank": 1,
+          "after_rank": 3,
           "change": -2
-        },
-        {
-          "index": 4,
-          "code": "AE",
-          "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
-          "before_rank": 9,
-          "after_rank": 8,
-          "change": 1
-        },
-        {
-          "index": 17,
-          "code": "AR",
-          "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
-          "before_rank": 8,
-          "after_rank": 9,
-          "change": -1
         },
         {
           "index": 5,
           "code": "AF",
           "title": "Arden 14 946 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.28kg | Battery=52Wh",
+          "before_rank": 6,
+          "after_rank": 4,
+          "change": 2
+        },
+        {
+          "index": 6,
+          "code": "AG",
+          "title": "Arden 14 646 | RAM=32GB | Display=3840x2160 | SSD=1024GB | Weight=1.32kg | Battery=64Wh",
           "before_rank": 11,
-          "after_rank": 10,
-          "change": 1
+          "after_rank": 5,
+          "change": 6
         },
         {
-          "index": 11,
-          "code": "AL",
-          "title": "Arden 14 992 | RAM=32GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=64Wh",
-          "before_rank": 10,
-          "after_rank": 11,
+          "index": 26,
+          "code": "BA",
+          "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
+          "before_rank": 5,
+          "after_rank": 6,
           "change": -1
         },
         {
-          "index": 10,
-          "code": "AK",
-          "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
-          "before_rank": 13,
-          "after_rank": 12,
-          "change": 1
+          "index": 2,
+          "code": "AC",
+          "title": "Arden 14 659 | RAM=64GB | Display=1920x1200 | SSD=512GB | Weight=1.26kg | Battery=56Wh",
+          "before_rank": 9,
+          "after_rank": 7,
+          "change": 2
         },
         {
-          "index": 16,
-          "code": "AQ",
-          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
-          "before_rank": 12,
-          "after_rank": 13,
+          "index": 17,
+          "code": "AR",
+          "title": "Arden 14 410 | RAM=8GB | Display=3840x2160 | SSD=512GB | Weight=1.47kg | Battery=64Wh",
+          "before_rank": 7,
+          "after_rank": 8,
           "change": -1
-        },
-        {
-          "index": 21,
-          "code": "AV",
-          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
-          "before_rank": 14,
-          "after_rank": 14,
-          "change": 0
-        },
-        {
-          "index": 15,
-          "code": "AP",
-          "title": "Arden 14 562 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.41kg | Battery=64Wh",
-          "before_rank": 16,
-          "after_rank": 15,
-          "change": 1
         },
         {
           "index": 7,
           "code": "AH",
           "title": "Arden 14 360 | RAM=64GB | Display=2560x1440 | SSD=512GB | Weight=1.26kg | Battery=60Wh",
-          "before_rank": 15,
-          "after_rank": 16,
-          "change": -1
-        },
-        {
-          "index": 14,
-          "code": "AO",
-          "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 17,
-          "after_rank": 17,
-          "change": 0
-        },
-        {
-          "index": 20,
-          "code": "AU",
-          "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
-          "before_rank": 18,
-          "after_rank": 18,
-          "change": 0
-        },
-        {
-          "index": 23,
-          "code": "AX",
-          "title": "Arden 14 243 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.29kg | Battery=52Wh",
-          "before_rank": 19,
-          "after_rank": 19,
-          "change": 0
-        },
-        {
-          "index": 24,
-          "code": "AZ",
-          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 22,
-          "after_rank": 20,
-          "change": 2
-        },
-        {
-          "index": 49,
-          "code": "CA",
-          "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
-          "before_rank": 21,
-          "after_rank": 21,
-          "change": 0
-        },
-        {
-          "index": 1,
-          "code": "AB",
-          "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
-          "before_rank": 20,
-          "after_rank": 22,
-          "change": -2
+          "before_rank": 13,
+          "after_rank": 9,
+          "change": 4
         },
         {
           "index": 13,
           "code": "AN",
           "title": "Arden 14 404 | RAM=24GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
-          "before_rank": 23,
-          "after_rank": 23,
-          "change": 0
+          "before_rank": 8,
+          "after_rank": 10,
+          "change": -2
+        },
+        {
+          "index": 1,
+          "code": "AB",
+          "title": "Arden 14 385 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.33kg | Battery=60Wh",
+          "before_rank": 17,
+          "after_rank": 11,
+          "change": 6
+        },
+        {
+          "index": 3,
+          "code": "AD",
+          "title": "Arden 14 450 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.32kg | Battery=60Wh",
+          "before_rank": 15,
+          "after_rank": 12,
+          "change": 3
         },
         {
           "index": 19,
           "code": "AT",
           "title": "Arden 14 252 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.35kg | Battery=64Wh",
-          "before_rank": 25,
-          "after_rank": 24,
-          "change": 1
+          "before_rank": 4,
+          "after_rank": 13,
+          "change": -9
         },
         {
-          "index": 9,
-          "code": "AJ",
-          "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
-          "before_rank": 24,
-          "after_rank": 25,
-          "change": -1
+          "index": 14,
+          "code": "AO",
+          "title": "Arden 14 677 | RAM=24GB | Display=2560x1600 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 23,
+          "after_rank": 14,
+          "change": 9
+        },
+        {
+          "index": 22,
+          "code": "AW",
+          "title": "Arden 14 871 | RAM=16GB | Display=3840x2160 | SSD=1024GB | Weight=1.34kg | Battery=56Wh",
+          "before_rank": 22,
+          "after_rank": 15,
+          "change": 7
+        },
+        {
+          "index": 21,
+          "code": "AV",
+          "title": "Arden 14 124 | RAM=64GB | Display=2560x1600 | SSD=1024GB | Weight=1.40kg | Battery=52Wh",
+          "before_rank": 16,
+          "after_rank": 16,
+          "change": 0
+        },
+        {
+          "index": 41,
+          "code": "BP",
+          "title": "Arden 14 603 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.44kg | Battery=52Wh",
+          "before_rank": 10,
+          "after_rank": 17,
+          "change": -7
+        },
+        {
+          "index": 23,
+          "code": "AX",
+          "title": "Arden 14 243 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.29kg | Battery=52Wh",
+          "before_rank": 14,
+          "after_rank": 18,
+          "change": -4
+        },
+        {
+          "index": 20,
+          "code": "AU",
+          "title": "Arden 14 997 | RAM=8GB | Display=2560x1440 | SSD=1024GB | Weight=1.48kg | Battery=56Wh",
+          "before_rank": 26,
+          "after_rank": 19,
+          "change": 7
+        },
+        {
+          "index": 24,
+          "code": "AY",
+          "title": "Arden 14 620 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 27,
+          "after_rank": 20,
+          "change": 7
+        },
+        {
+          "index": 4,
+          "code": "AE",
+          "title": "Arden 14 696 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.31kg | Battery=56Wh",
+          "before_rank": 28,
+          "after_rank": 21,
+          "change": 7
+        },
+        {
+          "index": 10,
+          "code": "AK",
+          "title": "Arden 14 811 | RAM=8GB | Display=1920x1080 | SSD=512GB | Weight=1.43kg | Battery=52Wh",
+          "before_rank": 19,
+          "after_rank": 22,
+          "change": -3
         },
         {
           "index": 18,
           "code": "AS",
           "title": "Arden 14 730 | RAM=8GB | Display=1920x1200 | SSD=512GB | Weight=1.43kg | Battery=64Wh",
-          "before_rank": 26,
-          "after_rank": 26,
-          "change": 0
-        },
-        {
-          "index": 29,
-          "code": "BE",
-          "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
-          "before_rank": 27,
-          "after_rank": 27,
-          "change": 0
-        },
-        {
-          "index": 37,
-          "code": "BM",
-          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 28,
-          "after_rank": 28,
-          "change": 0
-        },
-        {
-          "index": 27,
-          "code": "BC",
-          "title": "Arden 14 900 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
-          "before_rank": 29,
-          "after_rank": 29,
-          "change": 0
-        },
-        {
-          "index": 36,
-          "code": "BL",
-          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
-          "before_rank": 32,
-          "after_rank": 30,
+          "before_rank": 25,
+          "after_rank": 23,
           "change": 2
         },
         {
           "index": 25,
-          "code": "BA",
+          "code": "AZ",
           "title": "Arden 14 772 | RAM=8GB | Display=2560x1600 | SSD=1024GB | Weight=1.45kg | Battery=64Wh",
-          "before_rank": 30,
-          "after_rank": 31,
-          "change": -1
+          "before_rank": 29,
+          "after_rank": 24,
+          "change": 5
         },
         {
-          "index": 33,
-          "code": "BI",
-          "title": "Arden 14 722 | RAM=8GB | Display=2560x1440 | SSD=512GB | Weight=1.34kg | Battery=60Wh",
+          "index": 9,
+          "code": "AJ",
+          "title": "Arden 14 638 | RAM=16GB | Display=1920x1200 | SSD=512GB | Weight=1.39kg | Battery=60Wh",
+          "before_rank": 18,
+          "after_rank": 25,
+          "change": -7
+        },
+        {
+          "index": 8,
+          "code": "AI",
+          "title": "Arden 14 211 | RAM=64GB | Display=1920x1200 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
+          "before_rank": 21,
+          "after_rank": 26,
+          "change": -5
+        },
+        {
+          "index": 11,
+          "code": "AL",
+          "title": "Arden 14 992 | RAM=32GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=64Wh",
+          "before_rank": 20,
+          "after_rank": 27,
+          "change": -7
+        },
+        {
+          "index": 16,
+          "code": "AQ",
+          "title": "Arden 14 651 | RAM=8GB | Display=1920x1200 | SSD=1024GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 36,
+          "after_rank": 28,
+          "change": 8
+        },
+        {
+          "index": 27,
+          "code": "BB",
+          "title": "Arden 14 900 | RAM=24GB | Display=1920x1080 | SSD=512GB | Weight=1.32kg | Battery=64Wh",
+          "before_rank": 34,
+          "after_rank": 29,
+          "change": 5
+        },
+        {
+          "index": 31,
+          "code": "BF",
+          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
+          "before_rank": 30,
+          "after_rank": 30,
+          "change": 0
+        },
+        {
+          "index": 38,
+          "code": "BM",
+          "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
+          "before_rank": 24,
+          "after_rank": 31,
+          "change": -7
+        },
+        {
+          "index": 45,
+          "code": "BU",
+          "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
           "before_rank": 31,
           "after_rank": 32,
           "change": -1
         },
         {
-          "index": 28,
-          "code": "BD",
-          "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 34,
+          "index": 44,
+          "code": "BT",
+          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
+          "before_rank": 12,
           "after_rank": 33,
-          "change": 1
-        },
-        {
-          "index": 41,
-          "code": "BR",
-          "title": "Arden 14 603 | RAM=24GB | Display=3840x2160 | SSD=512GB | Weight=1.44kg | Battery=52Wh",
-          "before_rank": 33,
-          "after_rank": 34,
-          "change": -1
-        },
-        {
-          "index": 48,
-          "code": "BY",
-          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
-          "before_rank": 38,
-          "after_rank": 35,
-          "change": 3
-        },
-        {
-          "index": 26,
-          "code": "BB",
-          "title": "Arden 14 164 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.30kg | Battery=56Wh",
-          "before_rank": 37,
-          "after_rank": 36,
-          "change": 1
-        },
-        {
-          "index": 35,
-          "code": "BK",
-          "title": "Arden 14 660 | RAM=16GB | Display=1920x1080 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
-          "before_rank": 36,
-          "after_rank": 37,
-          "change": -1
-        },
-        {
-          "index": 47,
-          "code": "BX",
-          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
-          "before_rank": 35,
-          "after_rank": 38,
-          "change": -3
+          "change": -21
         },
         {
           "index": 30,
-          "code": "BF",
+          "code": "BE",
           "title": "Arden 14 107 | RAM=16GB | Display=1920x1080 | SSD=1024GB | Weight=1.36kg | Battery=52Wh",
-          "before_rank": 42,
-          "after_rank": 39,
-          "change": 3
+          "before_rank": 38,
+          "after_rank": 34,
+          "change": 4
         },
         {
-          "index": 39,
-          "code": "BO",
-          "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
-          "before_rank": 41,
-          "after_rank": 40,
-          "change": 1
+          "index": 35,
+          "code": "BJ",
+          "title": "Arden 14 660 | RAM=16GB | Display=1920x1080 | SSD=512GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 35,
+          "after_rank": 35,
+          "change": 0
+        },
+        {
+          "index": 33,
+          "code": "BH",
+          "title": "Arden 14 722 | RAM=8GB | Display=2560x1440 | SSD=512GB | Weight=1.34kg | Battery=60Wh",
+          "before_rank": 40,
+          "after_rank": 36,
+          "change": 4
         },
         {
           "index": 32,
-          "code": "BH",
+          "code": "BG",
           "title": "Arden 14 101 | RAM=8GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=52Wh",
-          "before_rank": 39,
-          "after_rank": 41,
+          "before_rank": 47,
+          "after_rank": 37,
+          "change": 10
+        },
+        {
+          "index": 36,
+          "code": "BK",
+          "title": "Arden 14 333 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.40kg | Battery=64Wh",
+          "before_rank": 33,
+          "after_rank": 38,
+          "change": -5
+        },
+        {
+          "index": 28,
+          "code": "BC",
+          "title": "Arden 14 458 | RAM=16GB | Display=2560x1600 | SSD=512GB | Weight=1.49kg | Battery=52Wh",
+          "before_rank": 37,
+          "after_rank": 39,
           "change": -2
         },
         {
-          "index": 31,
-          "code": "BG",
-          "title": "Arden 14 877 | RAM=16GB | Display=2560x1440 | SSD=1024GB | Weight=1.45kg | Battery=56Wh",
-          "before_rank": 43,
-          "after_rank": 42,
+          "index": 42,
+          "code": "BR",
+          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
+          "before_rank": 32,
+          "after_rank": 40,
+          "change": -8
+        },
+        {
+          "index": 49,
+          "code": "BY",
+          "title": "Arden 14 866 | RAM=8GB | Display=3840x2160 | SSD=1024GB | Weight=1.28kg | Battery=64Wh",
+          "before_rank": 42,
+          "after_rank": 41,
           "change": 1
         },
         {
-          "index": 44,
-          "code": "BU",
-          "title": "Arden 14 617 | RAM=64GB | Display=2560x1440 | SSD=1024GB | Weight=1.25kg | Battery=64Wh",
-          "before_rank": 40,
-          "after_rank": 43,
-          "change": -3
+          "index": 29,
+          "code": "BD",
+          "title": "Arden 14 983 | RAM=8GB | Display=2560x1600 | SSD=512GB | Weight=1.34kg | Battery=64Wh",
+          "before_rank": 41,
+          "after_rank": 42,
+          "change": -1
         },
         {
-          "index": 45,
-          "code": "BV",
-          "title": "Arden 14 290 | RAM=32GB | Display=2560x1440 | SSD=512GB | Weight=1.30kg | Battery=64Wh",
+          "index": 40,
+          "code": "BO",
+          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
+          "before_rank": 43,
+          "after_rank": 43,
+          "change": 0
+        },
+        {
+          "index": 48,
+          "code": "BX",
+          "title": "Arden 14 887 | RAM=64GB | Display=1920x1080 | SSD=512GB | Weight=1.46kg | Battery=52Wh",
           "before_rank": 44,
           "after_rank": 44,
           "change": 0
         },
         {
+          "index": 46,
+          "code": "BV",
+          "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
+          "before_rank": 45,
+          "after_rank": 45,
+          "change": 0
+        },
+        {
+          "index": 37,
+          "code": "BL",
+          "title": "Arden 14 377 | RAM=24GB | Display=1920x1200 | SSD=1024GB | Weight=1.27kg | Battery=56Wh",
+          "before_rank": 39,
+          "after_rank": 46,
+          "change": -7
+        },
+        {
           "index": 34,
-          "code": "BJ",
+          "code": "BI",
           "title": "Arden 14 423 | RAM=32GB | Display=1920x1080 | SSD=1024GB | Weight=1.49kg | Battery=56Wh",
           "before_rank": 46,
-          "after_rank": 45,
-          "change": 1
-        },
-        {
-          "index": 46,
-          "code": "BW",
-          "title": "Arden 14 113 | RAM=32GB | Display=1920x1200 | SSD=512GB | Weight=1.37kg | Battery=64Wh",
-          "before_rank": 47,
-          "after_rank": 46,
-          "change": 1
-        },
-        {
-          "index": 40,
-          "code": "BP",
-          "title": "Arden 14 641 | RAM=32GB | Display=2560x1440 | SSD=1024GB | Weight=1.50kg | Battery=60Wh",
-          "before_rank": 45,
           "after_rank": 47,
-          "change": -2
+          "change": -1
         },
         {
-          "index": 42,
-          "code": "BS",
-          "title": "Arden 14 471 | RAM=32GB | Display=3840x2160 | SSD=512GB | Weight=1.43kg | Battery=56Wh",
+          "index": 47,
+          "code": "BW",
+          "title": "Arden 14 971 | RAM=24GB | Display=1920x1200 | SSD=512GB | Weight=1.49kg | Battery=60Wh",
           "before_rank": 48,
           "after_rank": 48,
           "change": 0
         },
         {
           "index": 43,
-          "code": "BT",
+          "code": "BS",
           "title": "Arden 14 953 | RAM=24GB | Display=2560x1440 | SSD=1024GB | Weight=1.44kg | Battery=64Wh",
-          "before_rank": 50,
+          "before_rank": 49,
           "after_rank": 49,
-          "change": 1
+          "change": 0
         },
         {
-          "index": 38,
+          "index": 39,
           "code": "BN",
-          "title": "Arden 14 672 | RAM=64GB | Display=3840x2160 | SSD=1024GB | Weight=1.31kg | Battery=52Wh",
-          "before_rank": 49,
+          "title": "Arden 14 425 | RAM=32GB | Display=2560x1600 | SSD=1024GB | Weight=1.44kg | Battery=56Wh",
+          "before_rank": 50,
           "after_rank": 50,
-          "change": -1
+          "change": 0
         }
       ]
     }
   ],
   "summary": {
     "before": {
-      "ndcg_at_10": 0.6776846418288303,
-      "mean_top10_ram_gb": 33.76,
-      "mean_top10_screen_mp": 4.35712,
-      "focus_mass": 0.010074754534446128,
-      "focus_share": 0.3876677901115483
+      "ndcg_at_10": 0.6912217043318457,
+      "mean_top10_ram_gb": 35.52,
+      "mean_top10_screen_mp": 4.395008,
+      "focus_mass": 0.015829229917517295,
+      "focus_share": 0.37968216355751866,
+      "answer_mass": 0.9999430894851684,
+      "position_rho": 0.6859351740696278
     },
     "after": {
-      "ndcg_at_10": 0.6468698167690529,
-      "mean_top10_ram_gb": 33.44,
-      "mean_top10_screen_mp": 4.184064,
-      "focus_mass": 0.009797140367834346,
-      "focus_share": 0.3943766584468702
+      "ndcg_at_10": 0.720550502845997,
+      "mean_top10_ram_gb": 37.76,
+      "mean_top10_screen_mp": 4.3627519999999995,
+      "focus_mass": 0.016256461071657215,
+      "focus_share": 0.4199999418924273,
+      "answer_mass": 0.9999972343444824,
+      "position_rho": 0.7263481392557023
     }
   },
-  "improved_orders": 1,
-  "ndcg_gain": -0.030814825059777395,
-  "consistent_gain": false
+  "improved_orders": 4,
+  "ndcg_gain": 0.029328798514151266,
+  "consistent_gain": true
 }

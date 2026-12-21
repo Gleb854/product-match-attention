@@ -2,7 +2,7 @@
 
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -54,6 +54,7 @@ class Trace:
     scores: dict
     elapsed_ms: float
     full: bool
+    sources: dict = field(default_factory=dict)
 
     @property
     def decision(self):

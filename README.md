@@ -1,20 +1,31 @@
 # Product Match Attention Lab
 
-Give a local language model a reference product and a list of similar catalog items. Change the matching instruction, compare the ranked lists, and inspect how attention moves across the reference and candidate specifications.
+Give a local language model a reference product and a list of similar catalog items, then rank the list in two ways. The first reads the logits of the candidate IDs the model would answer with. The second measures how much attention the values on the reference card give each candidate. Change the instruction or the reference fields and see where the attention lands.
 
-The demo matches a reference laptop with **32 GB RAM and a 2560×1600 display** against 50 synthetic laptops. The first prompt asks for overall similarity. The second prioritizes matching RAM and screen resolution.
+The demo matches a reference laptop with 32 GB RAM and a 2560×1600 display against 50 synthetic laptops. One instruction asks for overall similarity. The other gives the most weight to RAM and screen resolution.
 
-## What changed
+## Results
 
-| Method | nDCG@10 for RAM and display | Exact matches on both fields in the top 10 |
-| --- | ---: | ---: |
-| Qwen3-1.7B · overall similarity | 0.693 | 0.60 |
-| Qwen3-1.7B · prioritize RAM and display | 0.704 | 0.80 |
-| Equal-weight distance over five catalog fields | 0.919 | 1.67 |
+Qwen3-1.7B on 22 held-out reference laptops, five catalog orders each (110 runs), with the RAM-and-display instruction:
 
-Across three reference laptops and five catalog orders, the focused prompt improved nDCG@10 in **8 of 15** comparisons. The mean gain of **0.011** fell short of the predeclared consistency threshold. RAM and display values received more verdict attention on both sides of the comparison. The deterministic baseline gives a reference point for structured catalogs with known specifications. [Protocol](MATCHING_PROTOCOL.md) · [Results and per-reference breakdown](results/PRODUCT_MATCHING.md) · [Metrics](results/product_matching.json)
+| Ranking | nDCG@10 for RAM and display | Exact matches on both fields in the top 10 | Correlation with list position |
+| --- | ---: | ---: | ---: |
+| Answer logits, first release | 0.681 | 0.62 | +0.78 |
+| Answer logits, repaired readout | 0.718 | 0.77 | +0.66 |
+| Reference attention from all five fields | 0.752 | 0.96 | +0.28 |
+| Reference attention from RAM and display | 0.826 | 1.57 | +0.15 |
+| Equal-weight distance over five catalog fields | 0.861 | 1.27 | |
+| Random order (expected) | 0.660 | | 0 |
 
-![Before-and-after rankings and attention for the reference and selected laptop](docs/explorer.png)
+The first release ranked candidates by the logits of their IDs. The focused instruction gained only 0.011 nDCG@10, and both rankings were close to random. Most of that came from the readout. Candidates appear in the prompt as `[AA]`, `[AB]` and so on, so after `Best candidate:` the model almost always continues with ` [`. The ID tokens that the ranking read shared less than 0.01% of the next-token probability, and their order mostly followed each candidate's place in the list.
+
+Ending the answer prefix with `[` moves 99.9% of the probability onto valid IDs. That helps a little. One next-token distribution still says little beyond the first few places, and the rest of the ranking keeps following list position.
+
+The attention ranking reads the reference card instead of the answer. The reference now comes after the list, so its RAM and display values can attend to every candidate. A candidate's score is the attention it receives from those values, averaged over all layers and heads, minus the same score when the values are replaced with N/A. The subtraction removes the attention a candidate gets only for its position. Scored this way, the ranking beats the repaired answer logits by 0.108 nDCG@10 and wins 100 of 110 runs. It also puts more exact RAM-and-display matches in the top ten than the deterministic baseline, although the baseline, which weighs all five fields, keeps the higher nDCG@10.
+
+Changing the wording of the instruction had no measurable effect on this model. Every ranking moved by less than 0.006 between the two instructions. Changing which reference tokens the score reads from did matter: RAM and display beat all five fields by about 0.07 nDCG@10. The scoring settings were fixed on three development references before the held-out run. The catalog is synthetic, and both cards write each value the same way, so catalogs that format values differently need their own check. [Protocol](MATCHING_PROTOCOL.md) · [Full results](results/PRODUCT_MATCHING.md) · [Metrics](results/product_matching.json)
+
+![Rankings by reference attention and attention from the reference's RAM and display values on the top candidate](docs/explorer.png)
 
 ## Run locally
 
@@ -32,11 +43,12 @@ Open [the local explorer](http://127.0.0.1:8765). The first run downloads the pi
 
 ### Try the explorer
 
-1. Select **Product-to-product** and edit the reference card, candidate list or two instructions. Use one line per candidate. Lists support 3–100 candidates within a 4,096-token rendered prompt.
-2. Select a row to compare its attention with the reference product. Use fields such as `RAM=32GB | Display=2560x1600` for attribute-level highlights. Choose a layer or head to inspect the verdict-position weights.
-3. Use **Shuffle and run** to see how candidate order affects the rankings. The same candidate order and ID mapping are used in each pair of prompts.
+1. Select **Product-to-product** and edit the reference card, candidate list or two instructions. Use one line per candidate and label fields as `Name=value`, for example `RAM=32GB | Display=2560x1600`. Lists support 3–100 candidates within a 4,096-token rendered prompt.
+2. List the reference fields that should drive the ranking under **Rank by attention from these reference fields**, separated by commas. Leave the box empty to use every field. A reference without labelled fields uses all of its tokens.
+3. Switch **Rank by** between reference attention and answer logits. Select a row to see where attention lands on that candidate. The view follows the ranking: attention from the chosen reference values, or from the final answer position. Choose a layer or head to inspect one distribution.
+4. Use **Shuffle and run** to see how candidate order affects both rankings. Each pair of prompts shares the candidate order and IDs.
 
-The listwise ranking sorts the model's logits for the valid candidate IDs. The difference heatmap shows the change in aligned attention weights. The benchmark tests prompt steering and ranking behavior with synthetic catalog data.
+Each comparison runs four forward passes: the two instructions, each with the real reference card and with a copy whose values are N/A. The answer-logit ranking sorts the logits of the valid candidate IDs. The difference heatmap shows the change in aligned attention weights.
 
 ### Import cases
 
@@ -66,20 +78,20 @@ python product_matching.py --device cuda
 python release.py --matching-notebook-only
 ```
 
-The benchmark rebuilds the report and metrics from the generated catalog and pinned weights. The standalone notebook runs the same experiment and renders the attention maps for a selected candidate. [Product-to-product notebook](notebooks/product_to_product.ipynb)
+The benchmark rebuilds the report and metrics for the 3 development and 22 held-out references from the generated catalog and pinned weights. It takes about ten minutes on an RTX 5070. The standalone notebook runs the same experiment and renders the attention from the reference's RAM and display values for a selected candidate. [Product-to-product notebook](notebooks/product_to_product.ipynb)
 
 | Entry point | Role |
 | --- | --- |
 | [app.py](app.py) | Local browser interface and inference endpoints |
 | [case_import.py](case_import.py) | CSV and JSONL validation |
 | [attention_lab.py](attention_lab.py) | Checkpoint loading, token alignment and attention views |
-| [ranking.py](ranking.py) | Listwise scoring and catalog generator |
-| [product_matching.py](product_matching.py) | Reference-product benchmark and spec-distance baseline |
+| [ranking.py](ranking.py) | Listwise prompt, answer readout, reference-attention scores and catalog generator |
+| [product_matching.py](product_matching.py) | Reference-product benchmark, held-out references and spec-distance baseline |
 
 <details>
 <summary>Earlier experiments</summary>
 
-- [Shopping-query ranking](results/RANKING.md) compares an everyday-work request with an instruction favoring higher RAM and resolution. Run `python ranking.py --device cuda`.
+- [Shopping-query ranking](results/RANKING.md) compares an everyday-work request with an instruction favoring higher RAM and resolution. With the repaired readout, the second instruction raised nDCG@10 from 0.691 to 0.721 and improved four of five orders. Run `python ranking.py --device cuda`.
 - [Single-attribute steering](results/STEERING.md) tests whether swapping the requested priority changes the choice in both candidate orders. Run `python steering.py --device cuda`.
 - [Eight-attribute challenge](results/COMPOUND.md) tests mandatory filters, unknown values and ordered preferences. Run `python compound.py --device cuda`.
 - [WANDS exact-match pilot](results/REPORT.md) measures ranking and false matches on judged catalog titles. Run `python release.py --download --device cuda`. Published WANDS examples retain their source attribution and license. [Pinned WANDS dataset](https://github.com/wayfair/WANDS/tree/3b74dcf4ba29ab8ff3e6a50b5b09fc627cb882b5) · [WANDS license notice](licenses/WANDS-MIT.txt)

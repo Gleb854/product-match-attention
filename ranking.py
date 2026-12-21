@@ -20,7 +20,13 @@ MIN_CANDIDATES = 3
 MAX_CANDIDATES = 100
 RANKING_TOKENS = 4096
 RANKING_TASK = "Compare the catalog candidates with the shopping request and recommendation instruction. Reply with the best candidate's two-letter ID."
-REFERENCE_TASK = "Compare the catalog candidates with the reference product and matching instruction. Reply with the best candidate's two-letter ID."
+REFERENCE_TASK = (
+    "Compare the catalog candidates with the reference product and matching instruction. "
+    "The reference product follows the candidate list. Reply with the best candidate's two-letter ID."
+)
+# Candidates are labelled [AA], [AB], ... so the answer starts with "[" and the ID follows without a space.
+ANSWER_PREFIX = "Best candidate: ["
+NULL_VALUE = "N/A"
 QUERY = "Recommend a laptop for everyday work and study."
 BASE_INSTRUCTION = "Recommend the best overall laptop for the shopper. Balance the listed specifications."
 FOCUS_INSTRUCTION = "Give the most weight to higher RAM capacity and higher screen resolution when recommending a laptop."
@@ -69,7 +75,7 @@ def candidate_ids(tokenizer, count):
     codes = []
     for first, second in product(ascii_uppercase, repeat=2):
         code = first + second
-        if len(tokenizer.encode(" " + code, add_special_tokens=False)) == 1:
+        if len(tokenizer.encode(code, add_special_tokens=False)) == 1:
             codes.append(code)
         if len(codes) == count:
             return codes
@@ -81,13 +87,36 @@ def candidate_section(index):
 
 
 def ranking_prompt(tokenizer, query, candidates, codes, instruction, *, reference=False):
-    task = REFERENCE_TASK if reference else RANKING_TASK
-    query_label = "\nReference product: " if reference else "\nRequest: "
-    fields = [("task", task), ("chat", "\n\nInstruction: "), ("instruction", instruction),
-              ("chat", query_label), ("query", query)]
+    fields = [("task", REFERENCE_TASK if reference else RANKING_TASK), ("chat", "\n\nInstruction: "),
+              ("instruction", instruction)]
+    if reference:
+        # The reference comes last so that its tokens can attend to every candidate.
+        fields.append(("chat", "\nCandidates:"))
+    else:
+        fields.extend([("chat", "\nRequest: "), ("query", query)])
     for index, (code, candidate) in enumerate(zip(codes, candidates, strict=True)):
         fields.extend([("chat", f"\n[{code}] "), (candidate_section(index), candidate)])
-    return render_segments(tokenizer, fields, "Best candidate:")
+    if reference:
+        fields.extend([("chat", "\nReference product: "), ("query", query)])
+    return render_segments(tokenizer, fields, ANSWER_PREFIX)
+
+
+def null_card(card):
+    """Replace each labelled value with N/A and keep the field names and separators."""
+    def blank(match):
+        value = match[2]
+        return match[0][:match.start(2) - match.start()] + NULL_VALUE + value[len(value.rstrip()):]
+
+    blanked = FIELD_PATTERN.sub(blank, card)
+    return blanked if blanked != card else NULL_VALUE
+
+
+def reference_rows(trace, query):
+    """Token rows of the reference card that drive the attention score, grouped by field."""
+    rows = specification_spans(trace, {"query": query})
+    if rows:
+        return rows
+    return {"reference": [index for index, token in enumerate(trace.tokens) if token.section == "query"]}
 
 
 def ranking_trace(matcher, query, candidates, codes, instruction, *, reference=False):
@@ -97,20 +126,25 @@ def ranking_trace(matcher, query, candidates, codes, instruction, *, reference=F
     ids, tokens = encode_prompt(matcher.tokenizer, text, spans, RANKING_TOKENS)
     label_ids = []
     for code in codes:
-        continuation = matcher.tokenizer.encode(text + " " + code, add_special_tokens=False)
+        continuation = matcher.tokenizer.encode(text + code, add_special_tokens=False)
         if continuation[:-1] != ids:
             raise ValueError("Candidate IDs must each be a single continuation token.")
         label_ids.append(continuation[-1])
     if len(set(label_ids)) != len(label_ids):
         raise ValueError("Candidate IDs must map to distinct answer tokens.")
+    rows = reference_rows(Trace(text, tokens, {}, {}, 0, False), query) if reference else {}
 
     weights = {}
+    sources = {}
     handles = []
     torch = matcher.torch
 
     def save_row(index, module, args, output):
         if isinstance(output, tuple) and len(output) > 1 and output[1] is not None:
-            weights[index] = output[1][0, :, -1].to(device="cpu", dtype=torch.float32, copy=True)
+            matrix = output[1][0]
+            weights[index] = matrix[:, -1].to(device="cpu", dtype=torch.float32, copy=True)
+            if rows:
+                sources[index] = torch.stack([matrix[:, group].float().mean(dim=1) for group in rows.values()]).cpu()
 
     layers = getattr(matcher.model.base_model, "layers", ())
     started = perf_counter()
@@ -124,31 +158,89 @@ def ranking_trace(matcher, query, candidates, codes, instruction, *, reference=F
         inputs = torch.tensor([ids], device=matcher.device)
         with torch.inference_mode():
             result = matcher.model(input_ids=inputs, use_cache=False, output_attentions=False, logits_to_keep=1)
-            logits = result.logits[0, -1, label_ids].float().cpu().tolist()
+            vocabulary = result.logits[0, -1].float()
+            logits = vocabulary[label_ids].cpu().tolist()
+            answer_mass = float(vocabulary.softmax(dim=-1)[label_ids].sum())
     finally:
         for handle in handles:
             handle.remove()
     if not weights:
         raise RuntimeError("The checkpoint did not expose eager attention for list comparison.")
-    return Trace(text, tokens, weights, {"logits": logits}, (perf_counter() - started) * 1000, False)
+    trace = Trace(text, tokens, weights, {"logits": logits, "answer_mass": answer_mass},
+                  (perf_counter() - started) * 1000, False)
+    if rows:
+        trace.sources = {field: {layer: tensor[position] for layer, tensor in sources.items()}
+                         for position, field in enumerate(rows)}
+        trace.scores["field_attention"] = field_attention(trace, len(candidates))
+    return trace
+
+
+def field_attention(trace, count):
+    """Mean attention from each reference field's value tokens to every token of each candidate."""
+    import torch
+
+    owner = torch.zeros(len(trace.tokens), count)
+    for index, token in enumerate(trace.tokens):
+        if token.section.startswith("candidate-"):
+            owner[index, int(token.section.removeprefix("candidate-"))] = 1
+    return {field: (torch.stack(list(layers.values())).mean(dim=(0, 1)) @ owner).tolist()
+            for field, layers in trace.sources.items()}
+
+
+def reference_trace(matcher, query, candidates, codes, instruction):
+    """Score candidates by reference attention, calibrated against the same card with N/A values."""
+    trace = ranking_trace(matcher, query, candidates, codes, instruction, reference=True)
+    null = ranking_trace(matcher, null_card(query), candidates, codes, instruction, reference=True)
+    real, empty = trace.scores["field_attention"], null.scores["field_attention"]
+    if real.keys() != empty.keys():
+        raise ValueError("The N/A card must keep the reference fields.")
+    trace.scores["field_scores"] = {field: [a - b for a, b in zip(real[field], empty[field], strict=True)]
+                                    for field in real}
+    trace.elapsed_ms += null.elapsed_ms
+    return trace
 
 
 def compare(matcher, query, candidates, before, after, *, reference=False):
     if not MIN_CANDIDATES <= len(candidates) <= MAX_CANDIDATES:
         raise ValueError(f"Enter {MIN_CANDIDATES} to {MAX_CANDIDATES} catalog candidates.")
     codes = candidate_ids(matcher.tokenizer, len(candidates))
-    a = ranking_trace(matcher, query, candidates, codes, before, reference=reference)
-    b = ranking_trace(matcher, query, candidates, codes, after, reference=reference)
+    if reference:
+        return codes, *(reference_trace(matcher, query, candidates, codes, side) for side in (before, after))
+    a = ranking_trace(matcher, query, candidates, codes, before)
+    b = ranking_trace(matcher, query, candidates, codes, after)
     return codes, a, b
+
+
+def attention_scores(trace, fields=None):
+    """Average the calibrated field scores over the selected reference fields (all fields by default)."""
+    available = trace.scores["field_scores"]
+    selected = list(available) if not fields else [field.casefold() for field in fields]
+    missing = [field for field in selected if field not in available]
+    if missing:
+        raise ValueError("The reference card has no field named " + ", ".join(missing) + ".")
+    return [mean(values) for values in zip(*(available[field] for field in selected), strict=True)]
 
 
 def ordered_indices(logits):
     return sorted(range(len(logits)), key=lambda index: (-logits[index], index))
 
 
+def position_correlation(scores):
+    """Spearman correlation between a score and earlier list position."""
+    ranks = [0.0] * len(scores)
+    for rank, index in enumerate(sorted(range(len(scores)), key=lambda index: scores[index])):
+        ranks[index] = rank
+    count = len(scores)
+    positions = [count - 1 - index for index in range(count)]
+    centre = (count - 1) / 2
+    numerator = sum((a - centre) * (b - centre) for a, b in zip(ranks, positions))
+    return numerator / sum((value - centre) ** 2 for value in positions)
+
+
 def ranking_rows(codes, candidates, before, after):
-    old_ranks = {index: rank for rank, index in enumerate(ordered_indices(before.scores["logits"]), 1)}
-    new_ranks = {index: rank for rank, index in enumerate(ordered_indices(after.scores["logits"]), 1)}
+    """Compare two candidate score lists, such as logits or attention scores."""
+    old_ranks = {index: rank for rank, index in enumerate(ordered_indices(before), 1)}
+    new_ranks = {index: rank for rank, index in enumerate(ordered_indices(after), 1)}
     return [
         {"index": index, "code": codes[index], "title": candidates[index], "before_rank": old_ranks[index],
          "after_rank": new_ranks[index], "change": old_ranks[index] - new_ranks[index]}
@@ -204,6 +296,7 @@ def ranking_metrics(laptops, trace):
         "field_mass": field_mass,
         "focus_mass": focus, "focus_share": focus / total,
         "winner": top[0], "top10": [item["name"] for item in top],
+        "answer_mass": trace.scores["answer_mass"], "position_rho": position_correlation(trace.scores["logits"]),
         "tokens": len(trace.tokens),
     }
 
@@ -214,9 +307,10 @@ def run(matcher, progress=print):
         titles = [item["title"] for item in laptops]
         codes, before, after = compare(matcher, QUERY, titles, BASE_INSTRUCTION, FOCUS_INSTRUCTION)
         rows.append({"order": number, "before": ranking_metrics(laptops, before), "after": ranking_metrics(laptops, after),
-                     "ranks": ranking_rows(codes, titles, before, after)})
+                     "ranks": ranking_rows(codes, titles, before.scores["logits"], after.scores["logits"])})
         progress(f"Scored {number}/{ORDERS} candidate orders ({len(titles)} laptops each)")
-    fields = ("ndcg_at_10", "mean_top10_ram_gb", "mean_top10_screen_mp", "focus_mass", "focus_share")
+    fields = ("ndcg_at_10", "mean_top10_ram_gb", "mean_top10_screen_mp", "focus_mass", "focus_share",
+              "answer_mass", "position_rho")
     summary = {side: {field: mean(row[side][field] for row in rows) for field in fields} for side in ("before", "after")}
     gain = summary["after"]["ndcg_at_10"] - summary["before"]["ndcg_at_10"]
     improved = sum(row["after"]["ndcg_at_10"] > row["before"]["ndcg_at_10"] for row in rows)
@@ -249,6 +343,8 @@ def render_report(result):
         f"| Attention on display values | {mean_mass('before', 'display'):.2%} | {mean_mass('after', 'display'):.2%} |",
         f"| Attention on RAM and display values | {a['focus_mass']:.2%} | {b['focus_mass']:.2%} |",
         f"| RAM and display share among spec values | {a['focus_share']:.2%} | {b['focus_share']:.2%} |",
+        f"| Probability on valid candidate IDs | {a['answer_mass']:.1%} | {b['answer_mass']:.1%} |",
+        f"| Rank correlation with list position | {a['position_rho']:+.2f} | {b['position_rho']:+.2f} |",
         "",
         f"nDCG changed by **{result['ndcg_gain']:+.3f}** and increased in "
         f"**{result['improved_orders']}/{len(result['orders'])}** orders. "

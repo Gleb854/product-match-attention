@@ -296,11 +296,12 @@ def notebook_source(name, embedded_modules):
 def build_matching_notebook():
     cells = [
         cell("markdown", """
-# Product-to-product matching with verdict attention
+# Product-to-product matching with reference attention
 
-Use a reference product and 50 similar laptop cards. Reproduce the prompt comparison
-and deterministic spec-distance baseline with the pinned Qwen3-1.7B checkpoint.
-Enable a GPU accelerator and Internet on the first run for the weights.
+Rank 50 laptop cards against a reference card with the pinned Qwen3-1.7B checkpoint.
+Compare the answer logits for the candidate IDs with a ranking by the attention that the
+reference card's values give each candidate. Enable a GPU accelerator and Internet on
+the first run for the weights.
 
 [GitHub project](https://github.com/Gleb854/product-match-attention) · [Benchmark report](https://github.com/Gleb854/product-match-attention/blob/main/results/PRODUCT_MATCHING.md)
 """),
@@ -329,37 +330,47 @@ local_only = os.environ.get("ATTENTION_LAB_OFFLINE", "0") == "1"
         cell("markdown", """
 ## Measure matching quality
 
-Use three reference products and five orders of the catalog for each. The two
-instructions see the same candidates. Evaluate equal-weight RAM and display
-distance in nDCG@10 and count exact field matches among the top ten.
+Three development references fixed the settings. The 22 held-out references cover the
+other RAM and display combinations in the catalog. Each reference is run in five
+candidate orders under both instructions. nDCG@10 gives RAM and display distance
+equal weight. The full run takes a few minutes on a single GPU.
 """),
         cell("code", """
 matcher = Matcher(STEERING_MODEL_ID, device="auto", local_only=local_only, cache_dir=cache_dir)
 metrics = run(matcher)
 Path("product_matching_metrics.json").write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
 display(Markdown(render_report(metrics).replace("[Protocol](../MATCHING_PROTOCOL.md)", "").split(
-    "[All rankings")[0]))
+    "[All runs")[0]))
 """),
         cell("markdown", """
 ## Inspect one candidate alongside the reference
 
-Change the layer or head to inspect a particular attention distribution. The
-two views share their color scale. The difference uses aligned words.
+The rows below show where the reference's RAM and display values send their attention
+on one candidate card. These are the rows behind the attention ranking. Change the layer
+or head to inspect one distribution. The two views share their color scale. The difference
+uses aligned words.
 """),
         cell("code", """
 from html import escape
+
+from dataclasses import replace
 
 example = examples()[0]
 layer = None
 head = None
 codes, before, after = compare(matcher, example["query"], example["candidates"],
                                example["before"], example["after"], reference=True)
-rows = metrics["runs"][0]["ranks"]
+rows = metrics["example"]["ranks"]["attention_focus"]
 query_specs = parse_specs(example["query"])
-candidate = max((row for row in rows if target_distance(parse_specs(row["title"]), query_specs) == (0, 0)),
-                key=lambda row: row["change"])
-view = attention_view(before, after, layer, head, granularity="word")
-sections = {"query": "Reference", f"candidate-{candidate['index']}": "Candidate " + candidate["code"]}
+candidate = min((row for row in rows if target_distance(parse_specs(row["title"]), query_specs) == (0, 0)),
+                key=lambda row: row["after_rank"])
+
+def from_fields(trace, fields=FOCUS_FIELDS):
+    weights = {layer: sum(trace.sources[field][layer] for field in fields) / len(fields) for layer in trace.weights}
+    return replace(trace, weights=weights)
+
+view = attention_view(from_fields(before), from_fields(after), layer, head, granularity="word")
+sections = {f"candidate-{candidate['index']}": "Candidate " + candidate["code"]}
 units = {side: [unit for unit in view[side] if unit["section"] in sections]
          for side in ("before", "after", "delta")}
 raw_scale = max(unit["weight"] for unit in units["before"] + units["after"])

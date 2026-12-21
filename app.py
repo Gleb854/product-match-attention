@@ -3,6 +3,7 @@
 import argparse
 import json
 import secrets
+from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
@@ -73,6 +74,12 @@ def projected_view(a, b, layer, head, anchor, granularity, evidence):
                               for span, mass in zip(spans, masses, strict=True)]
         result["evidence"] = {"attributes": attributes, **features}
     return result
+
+
+def field_source(trace, fields):
+    """A copy of a trace whose attention rows come from the selected reference values."""
+    weights = {layer: sum(trace.sources[field][layer] for field in fields) / len(fields) for layer in trace.weights}
+    return replace(trace, weights=weights)
 
 
 def compound_examples(model):
@@ -194,35 +201,60 @@ class Lab:
         if not query or any(not item or "\n" in item or "\r" in item for item in candidates):
             prompt = "a reference product" if reference else "a search query"
             raise ValueError(f"Enter {prompt} and keep each candidate on one line.")
+        field_text = body.get("fields") or ""
+        if not isinstance(field_text, str) or len(field_text) > 400:
+            raise ValueError("List the attention fields as short names separated by commas.")
+        chosen = [part.strip().casefold() for part in field_text.split(",") if part.strip()]
         with self.lock:
             matcher = self.load_matcher()
             codes, a, b = ranking.compare(matcher, query, candidates, before, after, reference=reference)
+            scores = {"logits": (a.scores["logits"], b.scores["logits"])}
+            sources = {"verdict": (a, b)}
+            selected = []
+            if reference:
+                selected = chosen or list(a.scores["field_scores"])
+                scores["attention"] = tuple(ranking.attention_scores(trace, selected) for trace in (a, b))
+                sources["fields"] = tuple(field_source(trace, selected) for trace in (a, b))
+            rank_by = "attention" if reference else "logits"
             layers = [layer for layer in a.weights if layer in b.weights]
             fields_a = ranking.catalog_spans(a, candidates)
             fields_b = ranking.catalog_spans(b, candidates)
-            if reference:
-                for trace, fields in ((a, fields_a), (b, fields_b)):
-                    for field, indices in ranking.specification_spans(trace, {"query": query}).items():
-                        fields.setdefault(field, []).extend(indices)
             fields = sorted(fields_a.keys() & fields_b.keys(), key=lambda field: (field not in ("ram", "display"), field))
-            evidence = (fields, [fields_a[field] for field in fields], [fields_b[field] for field in fields]) if fields else None
+            # Attention from the reference values lands mostly on those same values, so the
+            # field view measures shares on the candidate cards only.
+            evidence = {"fields": (fields, [fields_a[field] for field in fields], [fields_b[field] for field in fields])
+                        if fields else None}
+            if reference:
+                for trace, spans in ((a, fields_a), (b, fields_b)):
+                    for field, indices in ranking.specification_spans(trace, {"query": query}).items():
+                        spans[field] = spans.get(field, []) + indices
+            evidence["verdict"] = (fields, [fields_a[field] for field in fields], [fields_b[field] for field in fields]) if fields else None
             key = secrets.token_hex(8)
-            self.comparison = (key, a, b, evidence)
+            self.comparison = (key, sources, evidence)
+            labels = {match[1].strip().casefold(): match[1].strip() for match in ranking.FIELD_PATTERN.finditer(query)}
             catalog = {item["title"]: item for item in ranking.laptop_catalog()}
-            summary = None
+            known = product_matching.REFERENCES + product_matching.heldout_references()
+            summaries = None
             if len(candidates) == len(catalog) and set(candidates) == catalog.keys():
-                if reference and query in product_matching.REFERENCES:
-                    summary = {side: product_matching.trace_metrics(query, candidates, trace)
-                               for side, trace in (("before", a), ("after", b))}
+                if reference and query in known:
+                    summaries = {method: {side: {name: value for name, value in product_matching.trace_metrics(
+                                     query, candidates, trace, values).items() if name != "top10"}
+                                          for side, trace, values in zip(("before", "after"), (a, b), pair)}
+                                 for method, pair in scores.items()}
                 elif not reference:
                     laptops = [catalog[title] for title in candidates]
-                    summary = {side: ranking.ranking_metrics(laptops, trace) for side, trace in (("before", a), ("after", b))}
+                    summaries = {"logits": {side: ranking.ranking_metrics(laptops, trace)
+                                            for side, trace in (("before", a), ("after", b))}}
+            rankings = {method: ranking.ranking_rows(codes, candidates, *pair) for method, pair in scores.items()}
+            view_source = "fields" if rank_by == "attention" else "verdict"
             return {
                 "comparison": key, "layers": layers, "sources": [], "head_count": a.weights[layers[-1]].shape[0],
-                "layer": None, "ranking": ranking.ranking_rows(codes, candidates, a, b), "ranking_summary": summary,
+                "layer": None, "rankings": rankings, "ranking_summaries": summaries, "rank_by": rank_by,
+                "score_fields": [labels.get(field, field) for field in selected], "view_source": view_source,
                 "reference": reference,
-                "before": {"ms": a.elapsed_ms, "tokens": len(a.tokens)}, "after": {"ms": b.elapsed_ms, "tokens": len(b.tokens)},
-                **projected_view(a, b, None, None, None, "word", evidence),
+                "before": {"ms": a.elapsed_ms, "tokens": len(a.tokens), "answer_mass": a.scores["answer_mass"]},
+                "after": {"ms": b.elapsed_ms, "tokens": len(b.tokens), "answer_mass": b.scores["answer_mass"]},
+                **projected_view(*sources[view_source], None, None, None, "word", evidence[view_source]),
             }
 
     def compare(self, body):
@@ -263,7 +295,7 @@ class Lab:
             if compound_fixture is not None:
                 evidence, target, checks = compound_details(compound_fixture, a, b, title, before, after)
             key = secrets.token_hex(8)
-            self.comparison = (key, a, b, evidence)
+            self.comparison = (key, {"verdict": (a, b)}, {"verdict": evidence})
             aligned = align_units(grouped_units(a, "token"), grouped_units(b, "token"), a, b)
             sources = [
                 {"pair": [i, j], "label": f"{a.tokens[i].section} · {a.tokens[i].text!r} ({i} → {j})"}
@@ -284,7 +316,11 @@ class Lab:
         with self.lock:
             if self.comparison is None or body["comparison"] != self.comparison[0]:
                 raise ValueError("This comparison has expired. Run the prompts again.")
-            _, a, b, evidence = self.comparison
+            _, sources, evidence = self.comparison
+            if body.get("source", "verdict") not in sources:
+                raise ValueError("Choose an attention source from this comparison.")
+            a, b = sources[body.get("source", "verdict")]
+            evidence = evidence[body.get("source", "verdict")]
             layer, head, anchor = body["layer"], body["head"], body.get("anchor")
             anchor = tuple(anchor) if anchor is not None else None
             return projected_view(a, b, layer, head, anchor, body["granularity"], evidence)
